@@ -1,0 +1,1 @@
+import {Gen} from './world.js';const g=new Gen();onmessage=e=>{const m=e.data;if(m.load){g.load(m.load);postMessage({ready:1});return}const it=g.build(m.build);let r;do r=it.next();while(!r.done);const o=r.value,T=[];for(const k of'brfsgp')if(o[k])T.push(o[k].p.buffer,o[k].n.buffer,o[k].c.buffer,o[k].u.buffer);postMessage({job:m.job,o},T)};
