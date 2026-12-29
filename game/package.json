@@ -1,0 +1,21 @@
+{
+  "name": "web",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/anek-bangla": "^6.0.0",
+    "@fontsource/baloo-da-2": "^6.0.1",
+    "@fontsource/hind-siliguri": "^6.0.0",
+    "@fontsource/noto-sans-bengali": "^6.0.0",
+    "@fontsource/noto-serif-bengali": "^6.0.0",
+    "esbuild": "^0.24.0",
+    "three": "^0.170.0"
+  }
+}

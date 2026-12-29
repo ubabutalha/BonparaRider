@@ -33,3 +33,15 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+# Bonpara Rider
+node_modules/
+game/index.html
+game/out.js
+game/w.js
+android/assets/
+android/out/
+*.apk
+*.idsig
+*.jks
+*.keystore

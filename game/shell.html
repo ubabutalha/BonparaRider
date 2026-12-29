@@ -1,0 +1,48 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>বনপাড়া টু নাটোর</title><style>
+/*FONT*/
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}[hidden]{display:none!important}
+:root{--g:#0a6a3c;--r:#d8232a;--y:#ffd34d;--ink:#0b1410}
+html,body{height:100%;overflow:hidden;background:#0b1410;color:#fff;font:500 16px/1.35 HS,sans-serif;touch-action:none}
+#c{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;display:block}button,input{font:inherit;color:inherit}button{border:0;cursor:pointer}
+#load{position:fixed;top:0;left:0;right:0;bottom:0;display:grid;place-items:center;background:var(--g);font-size:22px;font-weight:700;z-index:9;text-align:center;padding:20px}
+#hud>*{position:fixed;text-shadow:0 1px 3px #000a}
+.tl{left:max(16px,env(safe-area-inset-left));top:12px;display:flex;gap:14px;align-items:center}.tl .p{font-weight:700;font-size:20px}.tl .p b{font-size:52px;line-height:1;color:var(--y)}#time{font-size:24px;font-weight:700;display:block;min-width:84px}#left{font-size:14px}
+.tc{left:50%;top:10px;transform:translateX(-50%);background:var(--g);border:2px solid #fff;border-radius:6px;padding:4px 16px;text-align:center;min-width:230px;text-shadow:none!important}.tc b{font-size:19px}.tc span{color:#ffe27a;font-weight:700;margin-left:10px}.tc i{display:block;height:4px;background:#0005;border-radius:2px;margin:3px 0 2px;overflow:hidden}.tc i u{display:block;height:100%;background:var(--y);width:0}
+#map{right:max(8px,env(safe-area-inset-right));top:4px;width:min(34vh,170px);height:min(34vh,170px)}
+#dial{right:calc(max(18px,env(safe-area-inset-right)) + min(34vh,150px) + 12px);bottom:14px;width:min(38vh,190px);height:min(38vh,190px)}
+.ped{bottom:18px;width:min(34vh,150px);height:min(40vh,176px);border-radius:18px;background:#0b1410a6;border:3px solid #fff9;font-weight:700;font-size:20px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:12px;gap:8px;touch-action:none}.ped svg{width:46%;flex:1;margin-top:12px}.ped.on{transform:scale(.95)}
+#brake{left:max(18px,env(safe-area-inset-left));border-color:#ff7a6b}#brake.on{background:var(--r)}#gas{right:max(18px,env(safe-area-inset-right));border-color:#6be79a}#gas.on{background:#12924f}
+.sm{width:48px;height:48px;border-radius:12px;background:#0b1410a6;display:grid;place-items:center}.sm svg{width:26px;height:26px}#pz{left:max(18px,env(safe-area-inset-left));top:84px}#cam{left:calc(max(18px,env(safe-area-inset-left)) + 58px);top:84px}#horn{left:calc(max(18px,env(safe-area-inset-left)) + 116px);top:84px}
+#cd{left:0;right:0;top:24%;text-align:center;font-size:min(30vh,130px);line-height:1.2;font-weight:700;color:var(--y);pointer-events:none}
+#toast{left:50%;top:27%;transform:translateX(-50%);font-size:30px;font-weight:700;white-space:nowrap;opacity:0;pointer-events:none;background:#0b1410b8;border-left:6px solid var(--y);padding:6px 20px}#toast.go{animation:t 2.2s}@keyframes t{0%{opacity:0;transform:translate(-50%,14px)}12%,75%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+#swipe{left:50%;bottom:14px;transform:translateX(-50%);font-size:15px;white-space:nowrap}
+.scr{position:fixed;top:0;left:0;right:0;bottom:0;padding:16px max(28px,env(safe-area-inset-left));display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;background:linear-gradient(90deg,#07120ce6 0,#07120c99 45%,#07120c00 75%)}
+h1{font-size:min(15vh,66px);line-height:1.1;font-weight:700}h1 em{font-style:normal;color:var(--y)}h2{font-size:32px;line-height:1.2}.sub{font-size:18px;max-width:30em}
+.row{display:flex;gap:12px;flex-wrap:wrap}.btn{min-height:52px;padding:8px 28px;border-radius:10px;font-weight:700;font-size:20px;background:#ffffff26}.btn.pri{background:var(--r)}.btn:active{transform:scale(.97)}:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+#settings{background:#07120cf0;justify-content:flex-start;overflow:auto;touch-action:pan-y}#settings .top{display:flex;width:100%;justify-content:space-between;align-items:center}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px 32px;width:100%}.f>span{display:block;font-size:15px;color:#c3d3c9;margin-bottom:4px}
+.seg{display:flex;background:#ffffff14;border-radius:10px;padding:3px}.seg button{flex:1;min-height:42px;border-radius:8px;background:none;font-weight:700}.seg button[aria-pressed=true]{background:var(--g)}
+input{width:100%;height:44px;border-radius:8px;border:1px solid #ffffff40;background:#ffffff14;padding:0 12px;-webkit-user-select:text;user-select:text}#names{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}#names label{display:flex;align-items:center;gap:8px}#names i{width:14px;height:28px;border-radius:4px;flex:none}.wide{grid-column:1/-1}
+#rl{list-style:none;padding:0;width:min(420px,60vw);max-height:52vh;overflow:auto}#rl li{display:flex;gap:14px;padding:4px 12px;font-size:18px;border-bottom:1px solid #fff2}#rl li b{width:1.4em}#rl li span{flex:1}#rl em{font-style:normal;font-variant-numeric:tabular-nums}#rl .me{background:var(--r);border-radius:6px;font-weight:700}
+#rot{display:none}@media(orientation:portrait) and (max-width:700px){#rot{display:grid;position:fixed;top:0;left:0;right:0;bottom:0;background:var(--g);place-items:center;z-index:8;font-size:22px;font-weight:700}}
+</style></head><body><canvas id="c"></canvas>
+<div id="hud" hidden><div class="tl"><div class="p"><b id="pos"></b><span id="tot"></span></div><div><span id="time"></span><span id="left"></span></div></div>
+<div class="tc"><b id="nxt"></b><span id="nd"></span><i><u id="bar"></u></i></div><canvas id="map"></canvas><canvas id="dial"></canvas>
+<button id="pz" class="sm" aria-label="থামাও"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+<button id="cam" class="sm" aria-label="ক্যামেরা"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg></button>
+<button id="horn" class="sm" aria-label="হর্ন"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 9v6h4l6 5V4L8 9zM17 8a6 6 0 0 1 0 8M19.5 5a10 10 0 0 1 0 14"/></svg></button>
+<button id="brake" class="ped"><svg viewBox="0 0 24 24" fill="none" stroke="#ff8a7a" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 7v6M12 16v1M2.500 6a12 12 0 0 0 0 12M21.500 6a12 12 0 0 1 0 12"/></svg>ব্রেক</button>
+<button id="gas" class="ped"><svg viewBox="0 0 24 24" fill="none" stroke="#6be79a" stroke-width="2.500"><path d="m5 13 7-8 7 8M5 20l7-8 7 8"/></svg>স্পিড</button>
+<div id="swipe">স্পিড চেপে আঙুল ডানে-বামে টানো</div><div id="toast"></div><div id="cd"></div></div>
+<div id="menu" class="scr" hidden><h1>বনপাড়া <em>টু</em> নাটোর</h1><p class="sub">বাইপাস থেকে মাদ্রাসা মোড়, ২ কিলোমিটারের বাইক রেস</p><div class="row"><button id="go" class="btn pri">রেস শুরু করো</button><button id="set" class="btn">সেটিংস</button></div><p id="best" class="sub"></p></div>
+<div id="settings" class="scr" hidden><div class="top"><h2>সেটিংস</h2><button id="sx" class="btn pri">ঠিক আছে</button></div><div class="grid">
+<label class="f"><span>তোমার নাম</span><input id="me" maxlength="12"></label>
+<div class="f"><span>কতজন বন্ধু</span><div class="seg" id="sn"><button data-v="4">৪</button><button data-v="5">৫</button><button data-v="6">৬</button><button data-v="7">৭</button></div></div>
+<div class="f"><span>বন্ধুরা কেমন চালাবে</span><div class="seg" id="sd"><button data-v="0">সহজ</button><button data-v="1">মাঝারি</button><button data-v="2">কঠিন</button></div></div>
+<div class="f"><span>ডানে-বামে যাওয়া</span><div class="seg" id="sc"><button data-v="tilt">ফোন কাত করে</button><button data-v="swipe">আঙুল টেনে</button></div></div>
+<div class="f"><span>ঘোরানোর সেনসিটিভিটি</span><div class="seg" id="ss"><button data-v="0.7">কম</button><button data-v="1">মাঝারি</button><button data-v="1.5">বেশি</button></div></div>
+<div class="f"><span>সময়</span><div class="seg" id="st"><button data-v="day">দুপুর</button><button data-v="eve">বিকেল</button></div></div>
+<div class="f"><span>শব্দ</span><div class="seg" id="sv"><button data-v="1">চালু</button><button data-v="0">বন্ধ</button></div></div>
+<div class="f wide"><span>বন্ধুদের নাম</span><div id="names"></div></div></div></div>
+<div id="pause" class="scr" hidden><h2>রেস থেমে আছে</h2><div class="row"><button id="rz" class="btn pri">চালিয়ে যাও</button><button id="re" class="btn">আবার শুরু</button><button id="mn" class="btn">মেনু</button></div></div>
+<div id="result" class="scr" hidden><h2 id="rt"></h2><p id="rs" class="sub"></p><ul id="rl"></ul><div class="row"><button id="ag" class="btn pri">আবার রেস</button><button id="rm" class="btn">মেনু</button></div></div>
+<div id="load">নাটোরের রাস্তা তৈরি হচ্ছে…</div><script>/*JS*/</script></body></html>
