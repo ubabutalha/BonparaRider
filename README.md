@@ -30,7 +30,7 @@ For the Android app, see `android/build.sh`.
 - `android/` Android app that wraps the game
 - `data/` scripts and data that turn OpenStreetMap roads into game routes
 
-Every version is tagged: `v1.0.0`, `v2.0.0`, `v3.0.0`. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+`main` always holds the newest version and is published to the live site on every push. Each version also has its own branch: `version-1.0.0`, `version-2.0.0`, `version-3.0.0`. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Credits and licence
 
