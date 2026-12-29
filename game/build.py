@@ -9,5 +9,5 @@ for fam,p,ws in(('NS','noto-sans-bengali',('500','700')),('BD','baloo-da-2',('70
       css+="@font-face{font-family:%s;font-weight:%s;src:url(data:font/woff2;base64,%s) format('woff2');unicode-range:%s}\n"%(fam,w,base64.b64encode(open(F+p+'/files/'+p+'-%s-%s-normal.woff2'%(s,w),'rb').read()).decode(),r)
 import os
 h=open('shell.html').read().replace('/*WS*/','window.__WS='+json.dumps(open('w.js').read()).replace('</','<\\/')).replace('/*FONT*/',css).replace('/*JS*/',open('out.js').read().replace('</script','<\\/script'))
-m=os.environ.get('MAIL');h=h.replace('<!--MAIL-->','<dt>ইমেইল</dt><dd>%s</dd>'%m if m else '')
+m=os.environ.get('MAIL','ubabutalha@gmail.com');h=h.replace('<!--MAIL-->','<dt>ইমেইল</dt><dd data-raw>%s</dd>'%m if m else '')
 open('index.html','w').write(h);print(len(h)//1024,'KB')

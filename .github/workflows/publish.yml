@@ -1,0 +1,32 @@
+# Every push to main builds the game and puts the newest version on the live site.
+name: Publish site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: site
+  cancel-in-progress: true
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build
+        working-directory: game
+        run: |
+          npm ci
+          python3 build.py
+      - name: Put the build on the gh-pages branch
+        run: |
+          NAME="$(git log -1 --format=%an)"; MAIL="$(git log -1 --format=%ae)"; REV="$(git rev-parse --short HEAD)"
+          mkdir site && cp game/index.html site/ && touch site/.nojekyll && cd site
+          git init -q -b gh-pages
+          git add -A
+          git -c user.name="$NAME" -c user.email="$MAIL" commit -qm "Publish $REV"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages

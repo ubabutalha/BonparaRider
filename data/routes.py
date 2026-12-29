@@ -152,7 +152,7 @@ for key,r in R.items():
   L.sort(key=lambda l:l[0])
   stp=[[round(k[1]),k[4][1],k[4][2],k[4][3]] for k in kn if len(k[4][3])==1]
   # map outline, normalised lon/lat
-  mp=[[round(p[0]/K/CX,4),round(p[1]/K,4)] for p in (pos(end*i/120) for i in range(121))]
+  mp=[[round(p[0]/K/CX,5),round(p[1]/K,5)] for p in (pos(end*i/600) for i in range(601))]
   o=dict(id=key,n=r['n'],end=r['end'],km=round(end/1000,1),st=stp,lm=L,h=[round((b-a)*1e4) for a,b in zip(H,H[1:])],h0=round(H[0]*1e4),mp=mp,kn=[[round(b),round(a/1000,2)] for a,b in K2],mon=r.get('mon',{}))
   if r.get('dual'):o['dual']=round(g(rs(r['dual'])))
   out[key]=o

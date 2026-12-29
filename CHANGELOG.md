@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.0.0
+- Steering is fully in the rider's hands, bikes can leave the road and come back
+- Automatic or manual gears
+- 12 bikes in 6 levels, engine size upgrades, custom colours, jersey name and number
+- Up to 30 racers, traffic signals, traffic fines, prizes and a podium
+- Night mode, 6 graphics levels, zoomable map, 30 languages, funny rider lines
+- Redrawn trees, shops and buildings
+
 ## 2.0.0
 - Renamed to Bonpara Rider
 - Six routes: Natore, Pabna, Kushtia, Rajshahi, Bogura and Dhaka, about 5 minutes each

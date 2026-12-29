@@ -45,3 +45,4 @@ android/out/
 *.idsig
 *.jks
 *.keystore
+data/m_*.json

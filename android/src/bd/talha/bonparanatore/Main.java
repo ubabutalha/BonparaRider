@@ -7,6 +7,8 @@ public class Main extends Activity implements SensorEventListener{
   @JavascriptInterface public void calibrate(){zero=Math.max(-15f,Math.min(15f,roll));}
   @JavascriptInterface public boolean sensor(){return live;}
   @JavascriptInterface public void say(String t){try{if(voice&&tts!=null)tts.speak(t,TextToSpeech.QUEUE_FLUSH,null,"g");}catch(Exception e){}}
+  @JavascriptInterface public void lang(String c){code=c;runOnUiThread(new Runnable(){public void run(){try{pick();}catch(Exception e){}}});}
+  @JavascriptInterface public boolean voiceOk(){return voice;}
   @JavascriptInterface public void voices(){runOnUiThread(new Runnable(){public void run(){try{startActivity(new Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA));}catch(Exception e){try{startActivity(new Intent("com.android.settings.TTS_SETTINGS"));}catch(Exception x){}}}});}
   @JavascriptInterface public void vibrate(int ms){try{Vibrator v=(Vibrator)getSystemService(Context.VIBRATOR_SERVICE);if(v==null)return;if(Build.VERSION.SDK_INT>=26)v.vibrate(VibrationEffect.createOneShot(ms,VibrationEffect.DEFAULT_AMPLITUDE));else v.vibrate(ms);}catch(Exception e){}}
  }
@@ -14,7 +16,12 @@ public class Main extends Activity implements SensorEventListener{
   getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
   if(Build.VERSION.SDK_INT>=28){WindowManager.LayoutParams p=getWindow().getAttributes();p.layoutInDisplayCutoutMode=WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;getWindow().setAttributes(p);}
   make();sm=(SensorManager)getSystemService(SENSOR_SERVICE);if(sm!=null){sensor=sm.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);if(sensor==null)sensor=sm.getDefaultSensor(Sensor.TYPE_GRAVITY);}try{speech(null);}catch(Exception e){}hide();}
- private void speech(final String engine){tts=new TextToSpeech(getApplicationContext(),new TextToSpeech.OnInitListener(){public void onInit(int st){try{if(st==TextToSpeech.SUCCESS){for(Locale l:new Locale[]{new Locale("bn","BD"),new Locale("bn","IN"),new Locale("bn")}){int r=tts.setLanguage(l);if(r>=TextToSpeech.LANG_AVAILABLE){tts.setSpeechRate(1.05f);voice=true;return;}}}if(engine==null){tts.shutdown();speech("com.google.android.tts");}}catch(Exception e){}}},engine);}
+ private volatile String code="bn";private String engine;
+ private void speech(final String eng){engine=eng;tts=new TextToSpeech(getApplicationContext(),new TextToSpeech.OnInitListener(){public void onInit(int st){try{if(st==TextToSpeech.SUCCESS)pick();if(!voice&&engine==null){tts.shutdown();speech("com.google.android.tts");}}catch(Exception e){}}},eng);}
+ /* choose the clearest offline voice the phone has for the chosen language */
+ private void pick(){voice=false;if(tts==null)return;String c=code.equals("fil")?"fil":code;Locale[] L=c.equals("bn")?new Locale[]{new Locale("bn","BD"),new Locale("bn","IN"),new Locale("bn")}:new Locale[]{c.equals("pt")?new Locale("pt","BR"):c.equals("en")?Locale.US:c.equals("zh")?Locale.CHINA:new Locale(c)};
+  for(Locale l:L){if(tts.setLanguage(l)<TextToSpeech.LANG_AVAILABLE)continue;try{android.speech.tts.Voice best=null;int bs=-999;for(android.speech.tts.Voice v:tts.getVoices()){if(!v.getLocale().getLanguage().equals(l.getLanguage())&&!v.getLocale().getISO3Language().equals(l.getISO3Language()))continue;if(v.getFeatures()!=null&&v.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED))continue;int q=v.getQuality();if(v.isNetworkConnectionRequired())q-=250;if(l.getCountry().length()>0&&l.getCountry().equals(v.getLocale().getCountry()))q+=60;if(q>bs){bs=q;best=v;}}if(best!=null)tts.setVoice(best);}catch(Exception e){}
+   tts.setSpeechRate(.96f);tts.setPitch(1f);try{tts.setAudioAttributes(new android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_GAME).setContentType(android.media.AudioAttributes.CONTENT_TYPE_SPEECH).build());}catch(Exception e){}voice=true;return;}}
  private void make(){w=new WebView(this);w.setBackgroundColor(Color.rgb(10,106,60));WebSettings s=w.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setAllowFileAccess(true);s.setMediaPlaybackRequiresUserGesture(false);s.setTextZoom(100);s.setSupportZoom(false);
   w.setOverScrollMode(View.OVER_SCROLL_NEVER);w.setVerticalScrollBarEnabled(false);w.setLongClickable(false);w.addJavascriptInterface(new Bridge(),"Android");
   w.setWebViewClient(new WebViewClient(){@Override public boolean onRenderProcessGone(WebView v,RenderProcessGoneDetail d){v.destroy();make();return true;}});
