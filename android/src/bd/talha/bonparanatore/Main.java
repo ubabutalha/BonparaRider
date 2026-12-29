@@ -1,12 +1,19 @@
 package bd.talha.bonparanatore;
-import android.app.Activity;import android.content.Context;import android.graphics.Color;import android.hardware.*;import android.os.*;import android.view.*;import android.webkit.*;import android.speech.tts.TextToSpeech;import android.content.Intent;import java.util.Locale;
+import android.app.Activity;import android.content.Context;import android.graphics.Color;import android.hardware.*;import android.os.*;import android.view.*;import android.webkit.*;import android.speech.tts.TextToSpeech;import android.content.Intent;import java.util.Locale;import android.net.Uri;import java.io.*;import java.net.*;import java.security.MessageDigest;
 public class Main extends Activity implements SensorEventListener{
- private WebView w;private SensorManager sm;private Sensor sensor;private volatile float roll,zero;private volatile boolean live;private TextToSpeech tts;private volatile boolean voice;private float gx,gy,gz;private boolean first=true;
+ private WebView w;private SensorManager sm;private Sensor sensor;private volatile float roll,zero;private volatile boolean live;private TextToSpeech tts;private volatile boolean voice;private float gx,gy,gz;private boolean first=true,fused;
  public class Bridge{
   @JavascriptInterface public float tilt(){return roll-zero;}
   @JavascriptInterface public void calibrate(){zero=Math.max(-15f,Math.min(15f,roll));}
   @JavascriptInterface public boolean sensor(){return live;}
   @JavascriptInterface public void say(String t){try{if(voice&&tts!=null)tts.speak(t,TextToSpeech.QUEUE_FLUSH,null,"g");}catch(Exception e){}}
+  @JavascriptInterface public void say2(String t,float pitch,float rate){try{if(voice&&tts!=null){tts.setPitch(Math.max(.6f,Math.min(1.5f,pitch)));tts.setSpeechRate(.96f*Math.max(.7f,Math.min(1.3f,rate)));tts.speak(t,TextToSpeech.QUEUE_FLUSH,null,"g");}}catch(Exception e){}}
+  /* pictures and clips made in the game: hand to any app, or keep in the gallery */
+  @JavascriptInterface public void share(String b64,String mime,String name,String text){try{File f=Files.put(Main.this,name,android.util.Base64.decode(b64,0));final Intent i=new Intent(Intent.ACTION_SEND).setType(mime).putExtra(Intent.EXTRA_STREAM,Files.uri(Main.this,f)).putExtra(Intent.EXTRA_TEXT,text).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);i.setClipData(android.content.ClipData.newRawUri("",Files.uri(Main.this,f)));runOnUiThread(new Runnable(){public void run(){try{startActivity(Intent.createChooser(i,null));}catch(Exception e){}}});}catch(Exception e){}}
+  @JavascriptInterface public boolean canSave(){return Build.VERSION.SDK_INT>=29;}
+  @JavascriptInterface public boolean save(String b64,String mime,String name){if(Build.VERSION.SDK_INT<29)return false;try{boolean vid=mime.startsWith("video");android.content.ContentValues c=new android.content.ContentValues();c.put("_display_name",name);c.put("mime_type",mime);c.put("relative_path",(vid?"Movies":"Pictures")+"/Bonpara Rider");Uri u=getContentResolver().insert(vid?android.provider.MediaStore.Video.Media.EXTERNAL_CONTENT_URI:android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI,c);OutputStream o=getContentResolver().openOutputStream(u);o.write(android.util.Base64.decode(b64,0));o.close();return true;}catch(Exception e){return false;}}
+  @JavascriptInterface public void open(final String u){if(u.startsWith("https://github.com/ubabutalha/"))runOnUiThread(new Runnable(){public void run(){try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(u)));}catch(Exception e){}}});}
+  @JavascriptInterface public void update(final String u,final String sha){if(busy)return;busy=true;new Thread(new Runnable(){public void run(){try{fetch(u,sha);}catch(Exception e){tell("fail",0);}busy=false;}}).start();}
   @JavascriptInterface public void lang(String c){code=c;runOnUiThread(new Runnable(){public void run(){try{pick();}catch(Exception e){}}});}
   @JavascriptInterface public boolean voiceOk(){return voice;}
   @JavascriptInterface public void voices(){runOnUiThread(new Runnable(){public void run(){try{startActivity(new Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA));}catch(Exception e){try{startActivity(new Intent("com.android.settings.TTS_SETTINGS"));}catch(Exception x){}}}});}
@@ -15,7 +22,15 @@ public class Main extends Activity implements SensorEventListener{
  @Override protected void onCreate(Bundle b){super.onCreate(b);
   getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
   if(Build.VERSION.SDK_INT>=28){WindowManager.LayoutParams p=getWindow().getAttributes();p.layoutInDisplayCutoutMode=WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;getWindow().setAttributes(p);}
-  make();sm=(SensorManager)getSystemService(SENSOR_SERVICE);if(sm!=null){sensor=sm.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);if(sensor==null)sensor=sm.getDefaultSensor(Sensor.TYPE_GRAVITY);}try{speech(null);}catch(Exception e){}hide();}
+  make();sm=(SensorManager)getSystemService(SENSOR_SERVICE);if(sm!=null){sensor=sm.getDefaultSensor(Sensor.TYPE_GRAVITY);fused=sensor!=null&&sm.getDefaultSensor(Sensor.TYPE_GYROSCOPE)!=null;if(!fused){Sensor a=sm.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);if(a!=null)sensor=a;}}try{speech(null);}catch(Exception e){}hide();}
+ private volatile boolean busy;
+ private void tell(final String s,final int p){runOnUiThread(new Runnable(){public void run(){w.evaluateJavascript("window.onUpd&&onUpd('"+s+"',"+p+")",null);}});}
+ /* new versions come only from the maker's own GitHub, are checked against the published SHA-256, and Android itself refuses any file not signed with the same key */
+ private void fetch(String u,String sha)throws Exception{if(!(u.startsWith("https://ubabutalha.github.io/")||u.startsWith("https://github.com/ubabutalha/"))||sha.length()!=64){tell("fail",0);return;}
+  if(Build.VERSION.SDK_INT>=26&&!getPackageManager().canRequestPackageInstalls()){tell("perm",0);startActivity(new Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,Uri.parse("package:"+getPackageName())));return;}
+  HttpURLConnection c=(HttpURLConnection)new URL(u).openConnection();c.setConnectTimeout(15000);c.setReadTimeout(20000);if(c.getResponseCode()!=200){tell("fail",0);return;}int n=c.getContentLength(),d=0,k,last=-1;MessageDigest m=MessageDigest.getInstance("SHA-256");File f=new File(Files.dir(this),"update.apk");InputStream i=c.getInputStream();OutputStream o=new FileOutputStream(f);byte[] b=new byte[32768];while((k=i.read(b))>0){o.write(b,0,k);m.update(b,0,k);d+=k;int p=n>0?(int)(100L*d/n):0;if(p!=last){last=p;tell("p",p);}}o.close();i.close();
+  StringBuilder h=new StringBuilder();for(byte x:m.digest())h.append(String.format("%02x",x));if(!h.toString().equalsIgnoreCase(sha)){f.delete();tell("fail",0);return;}
+  tell("ok",100);startActivity(new Intent(Intent.ACTION_VIEW).setDataAndType(Files.uri(this,f),"application/vnd.android.package-archive").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_ACTIVITY_NEW_TASK));}
  private volatile String code="bn";private String engine;
  private void speech(final String eng){engine=eng;tts=new TextToSpeech(getApplicationContext(),new TextToSpeech.OnInitListener(){public void onInit(int st){try{if(st==TextToSpeech.SUCCESS)pick();if(!voice&&engine==null){tts.shutdown();speech("com.google.android.tts");}}catch(Exception e){}}},eng);}
  /* choose the clearest offline voice the phone has for the chosen language */
@@ -32,7 +47,7 @@ public class Main extends Activity implements SensorEventListener{
  @Override protected void onPause(){if(sensor!=null)sm.unregisterListener(this);w.evaluateJavascript("window.onHide&&onHide()",null);w.onPause();super.onPause();}
  @Override protected void onDestroy(){if(tts!=null)tts.shutdown();w.destroy();super.onDestroy();}
  @SuppressWarnings("deprecation") @Override public void onBackPressed(){w.evaluateJavascript("window.onBack?onBack():'exit'",new ValueCallback<String>(){public void onReceiveValue(String r){if(r==null||r.contains("exit")||r.equals("null"))finish();}});}
- @SuppressWarnings("deprecation") @Override public void onSensorChanged(SensorEvent e){float k=first?1f:.28f;first=false;gx+=(e.values[0]-gx)*k;gy+=(e.values[1]-gy)*k;gz+=(e.values[2]-gz)*k;float x=gx,y=gy,z=gz,sx,sy;switch(getWindowManager().getDefaultDisplay().getRotation()){case Surface.ROTATION_90:sx=-y;sy=x;break;case Surface.ROTATION_270:sx=y;sy=-x;break;case Surface.ROTATION_180:sx=-x;sy=-y;break;default:sx=x;sy=y;}
+ @SuppressWarnings("deprecation") @Override public void onSensorChanged(SensorEvent e){/* gravity from the gyro is already steady; a bare accelerometer needs calming */ float k=first?1f:fused?.7f:.26f;first=false;gx+=(e.values[0]-gx)*k;gy+=(e.values[1]-gy)*k;gz+=(e.values[2]-gz)*k;float x=gx,y=gy,z=gz,sx,sy;switch(getWindowManager().getDefaultDisplay().getRotation()){case Surface.ROTATION_90:sx=-y;sy=x;break;case Surface.ROTATION_270:sx=y;sy=-x;break;case Surface.ROTATION_180:sx=-x;sy=-y;break;default:sx=x;sy=y;}
   float a=(float)Math.toDegrees(Math.atan2(-sx,Math.hypot(sy,z)));roll=a;live=true;}
  @Override public void onAccuracyChanged(Sensor s,int a){}
 }

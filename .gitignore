@@ -46,3 +46,4 @@ android/out/
 *.jks
 *.keystore
 data/m_*.json
+!download/*.apk

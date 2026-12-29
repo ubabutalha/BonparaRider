@@ -8,7 +8,7 @@ BT="$ANDROID_HOME/build-tools/35.0.0"; P="$ANDROID_HOME/platforms/android-35/and
 mkdir -p assets; cp ../game/index.html assets/; rm -rf out; mkdir -p out/c
 "$BT/aapt2" compile --dir res -o out/r.zip
 "$BT/aapt2" link -o out/a.apk -I "$P" --manifest AndroidManifest.xml -A assets out/r.zip
-javac -nowarn -source 8 -target 8 -classpath "$P" -d out/c src/bd/talha/bonparanatore/Main.java
+javac -nowarn -source 8 -target 8 -classpath "$P" -d out/c src/bd/talha/bonparanatore/*.java
 "$BT/d8" --release --min-api 24 --lib "$P" --output out $(find out/c -name '*.class')
 (cd out; zip -q a.apk classes.dex)
 "$BT/zipalign" -f -p 4 out/a.apk out/b.apk

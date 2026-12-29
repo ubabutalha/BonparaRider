@@ -4,7 +4,7 @@ let N,X,Z,H,C;export let RT=null;export let SMAX=0;
 export const smooth=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 export const clamp=(x,a,b)=>x<a?a:x>b?b:x;
 export const bump=(s,c,a,b)=>1-smooth(a,b,Math.abs(s-c));
-let BR=[],BIGS=[],RD=[],BEEL=[],LS=[];
+let BR=[],BIGS=[],RD=[],BEEL=[],TW=[];
 export const bridges=()=>BR,bigs=()=>BIGS,rounds=()=>RD,beels=()=>BEEL;
 export function setRoute(r){RT=r;const n=r.h.length,q=10/ST;N=n*q;X=new Float32Array(N);Z=new Float32Array(N);H=new Float32Array(N);C=new Float32Array(N);
  const K=new Float32Array(n+1);K[0]=r.h0/1e4;for(let i=0;i<n;i++)K[i+1]=K[i]+r.h[i]/1e4;
@@ -12,13 +12,17 @@ export function setRoute(r){RT=r;const n=r.h.length,q=10/ST;N=n*q;X=new Float32A
  for(let i=0;i<N;i++){const k=i/q|0,t=i/q-k,a=K[Math.max(0,k-1)],b=K[k],c=K[Math.min(n,k+1)],d=K[Math.min(n,k+2)];H[i]=.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t*t*t)}
  X[0]=Z[0]=0;for(let i=1;i<N;i++){const h=(H[i]+H[i-1])/2;X[i]=X[i-1]+Math.sin(h)*ST;Z[i]=Z[i-1]-Math.cos(h)*ST}for(let i=1;i<N-1;i++)C[i]=(H[i+1]-H[i-1])/(2*ST);
  SMAX=S0+(N-2)*ST;BR=r.lm.filter(l=>l[2]==='bridge').map(l=>l[0]);BIGS=r.lm.filter(l=>l[2]==='bigbridge').map(l=>({s:l[0],w:l[5]/2,side:l[1]==='R'?1:-1}));BEEL=r.lm.filter(l=>l[2]==='beel').map(l=>({s:l[0],w:l[4]/2}));RD=r.st.filter(s=>s[3]==='r').map(s=>s[0]);
- LS=[]}
+ TW=r.st.filter(q=>'btT'.includes(q[3])).map(q=>[q[0],{b:150,t:225,T:165}[q[3]]])}
 export const GY=-1.3,DECK=9;
 export function elev(s){let e=0;for(const b of BR){const d=Math.abs(s-b);if(d<75)e+=2.6*(1-smooth(14,75,d))}for(const b of BIGS){const d=Math.abs(s-b.s);if(d<b.w+130)e+=DECK*(1-smooth(b.w-70,b.w+130,d))}return e}
 export const inBig=s=>BIGS.find(b=>Math.abs(s-b.s)<b.w+20);
 export const roundK=s=>{let k=0;for(const r of RD){const d=Math.abs(s-r);if(d<62)k=Math.max(k,1-smooth(10,62,d))}return k};
-export const dualK=s=>RT.dual?smooth(RT.dual,RT.dual+60,s)*(1-roundK(s)):0;
-export const half=s=>7+3.4*dualK(s)+13*roundK(s);
+/* a divider runs through every town, and along the real dual carriageways */
+export const townK=s=>{let k=0;for(const[c,w]of TW){const d=Math.abs(s-c);if(d<w+40)k=Math.max(k,1-smooth(w-8,w+38,d))}return k};
+export const dualK=s=>{const a=RT.dual?smooth(RT.dual,RT.dual+60,s):0;return Math.max(a,inBig(s)?0:townK(s))*(1-roundK(s))};
+/* openings in the divider, so nobody is trapped on the wrong side */
+export const gapAt=s=>((s%300)+300)%300<18;
+export const half=s=>9.6+2*dualK(s)+10.4*roundK(s);
 export const island=s=>{for(const r of RD)if(Math.abs(s-r)<9.5)return r;return null};
 export const curv=s=>{const f=clamp((s-S0)/ST,0,N-2),i=f|0;return C[i]+(C[i+1]-C[i])*(f-i)};
 export function at(s,d,o={}){const f=clamp((s-S0)/ST,0,N-1.001),i=f|0,t=f-i,h=H[i]+(H[i+1]-H[i])*t,tx=Math.sin(h),tz=-Math.cos(h);o.tx=tx;o.tz=tz;o.x=X[i]+(X[i+1]-X[i])*t-tz*d;o.z=Z[i]+(Z[i+1]-Z[i])*t+tx*d;o.y=elev(s);o.yaw=Math.atan2(-tx,-tz);return o}
@@ -37,7 +41,7 @@ export const G={box:prim(new T.BoxGeometry(1,1,1)),cyl:prim(new T.CylinderGeomet
 const col=new T.Color(),tm=new T.Matrix4(),lm=new T.Matrix4(),v=new T.Vector3(),n=new T.Vector3(),nm=new T.Matrix3(),eu=new T.Euler(),q=new T.Quaternion(),pv=new T.Vector3(),sv=new T.Vector3(),qu=new T.Quaternion(),up=new T.Vector3(0,1,0),dv=new T.Vector3();
 const cc={};const rgb=c=>cc[c]||(col.set(c),cc[c]=[col.r*255,col.g*255,col.b*255]);
 /* 8x8 atlas of painted surface tiles; tile 0 is plain white */
-export const TN=['plain','wall','brick','tin','shutter','win1','win2','door','grocery','pharm','cloth','eat','hard','phone','sweet','tea','paddy','mustard','plough','grass','water','busside','truckside','glass','bark','arch','tiles','busfront','busrear','kerb','sand','rust','jute','wetland','balcony','solar','gold','book','fruit','salon','bike','mess'];
+export const TN=['plain','wall','brick','tin','shutter','win1','win2','door','grocery','pharm','cloth','eat','hard','phone','sweet','tea','paddy','mustard','plough','grass','water','busside','truckside','glass','bark','arch','tiles','busfront','busrear','kerb','sand','rust','jute','wetland','balcony','solar','gold','book','fruit','salon','bike','mess','cane','maize','veg','onion','seedling','golden','stubble','tobacco','potato','marigold','lily','pave','eid','mall','bank','petrol'];
 const UV=TN.map((_,i)=>{const x=(i%8)/8,y=1-((i/8|0)+1)/8,e=3/2048;return[x+e,y+e,x+1/8-e,y+1/8-e]});const TI={};TN.forEach((t,i)=>TI[t]=UV[i]);const W0=[(TI.plain[0]+TI.plain[2])/2,(TI.plain[1]+TI.plain[3])/2];
 export class B{constructor(){this.p=[];this.n=[];this.c=[];this.u=[];this.M=new T.Matrix4()}
  _(a,k,ao,t){const p=this.p,N=this.n,c=this.c,u=this.u,e=a.p,m=tm.elements;nm.getNormalMatrix(tm);const r=nm.elements;
