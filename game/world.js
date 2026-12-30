@@ -2,7 +2,7 @@ import * as T from 'three';
 import * as K from './core.js';import {B,LEN,S0,GY,DECK,at,local,facing,rnd,pick,reseed,elev,half,roundK,dualK,townK,gapAt,inBig,smooth,clamp,tileUV} from './core.js';
 import {surfaces,road,foliage,softDot,glowTex,plates,strips} from './tex.js';import {shopName,BUSN} from './names.js';
 import {bus,truck,cng,easybike,van,rickshaw,car,person,sit} from './models.js';import {scape,cropAt} from './land.js';
-export const CH=160,VIEW=620;const GW=[.1,.2,.4,.8],GR=[.505,.01,.995,.99];
+export const CH=160,VIEW=620,CUTL=600,SANKO=11;const GW=[.1,.2,.4,.8],GR=[.505,.01,.995,.99];
 const WALL=['#ead9b0','#dca57c','#b4d0ba','#e6bdb4','#bfd0e0','#f1e8d5','#dcc874','#cdbad6','#f4f3ee','#c9d8a8','#e8c9a0','#d8dde0'],TIN=['#b4bcc0','#a5705a','#98a8b0','#b5614c','#8a9aa2'],SHIRT=['#c33','#f4f4ee','#2a8a5a','#e8b23a','#456a9a','#a4c','#dd7a3a','#7a3a5a'],BOT=['#345','#444','#6a4a7a','#d8d3c5','#2a4a3a'];
 const BUS=[['#1f6fb2','#fff'],['#c8322b','#fff'],['#2a8a4a','#fff'],['#e8e6de','#c8322b'],['#e07b1c','#fff'],['#5a2d86','#fff'],['#14808a','#fff']];
 /* Gen turns a route into plain vertex arrays; it runs in a worker, or in slices on the main thread */
@@ -12,11 +12,16 @@ export class Gen{constructor(){this.pl={uv:Array.from({length:64},(_,i)=>{const 
   if(!r.lm.length)r.lm=[];this.res=[];for(const b of r.lm)if(b[2]==='bigbridge')this.res.push([b[0]-b[5]/2-260,b[0]-b[5]/2-120,1],[b[0]-b[5]/2-260,b[0]-b[5]/2-120,-1]);const rv=(s,w,side)=>this.res.push([s-w/2,s+w/2,side]);const WD={mosque:27,fuel:30,school:30,college:36,hospital:22,police:26,fire:24,office:28,mandir:18,eidgah:28,mazar:34,jail:104,nuclear:70,hotel:52,station:60,smriti:96,smriti2:26,minar:26,power:64,factory:60,kiln:50,mill:36,rajbari:60,gate:30};
   this.lm=[];for(const l of r.lm){if(l[2]==='bridge'){rv(l[0],56,1);rv(l[0],56,-1)}else if(l[2]==='bigbridge'){rv(l[0],l[5]+150,1);rv(l[0],l[5]+150,-1)}else if(l[2]!=='beel')rv(l[0],WD[l[2]]||26,l[1]==='R'?1:-1);if(l[2]!=='bridge'&&l[2]!=='bigbridge'&&l[2]!=='beel')this.lm.push(l)}
   for(const s of r.st){if(s[3]==='r'){rv(s[0],30,1);rv(s[0],30,-1)}if(s[3]==='T')rv(s[0],96,1);if(s[3]==='x'){rv(s[0],560,1);rv(s[0],560,-1)}}
+  this.cuts=[];if(!r.nocut)for(let s=1300;s<LEN-1500;s+=40){const e=s+CUTL;if(this.cuts.length>2)break;if(this.cuts.some(c=>s-c<4200)||!this.free(s-24,e+24,-1)||r.st.some(q=>q[3]==='x'&&q[0]>s-380&&q[0]<e+380||q[3]==='r'&&q[0]>s-90&&q[0]<e+90)||K.bridges().some(b=>b>s-110&&b<e+110)||K.bigs().some(b=>b.s+b.w>s-260&&b.s-b.w<e+260)||K.beels().some(b=>b.s+b.w>s&&b.s-b.w<e))continue;let z=0;for(let q=s-30;q<e+40;q+=20)if(this.zone(q))z=1;if(z)continue;this.cuts.push(s)}
+  for(const c of this.cuts)this.res.push([c+6,c+CUTL-6,-1]);
   if(light)return;
   // field cells sorted into chunks once
   this.cells=new Map();const best=new Map(),o={};for(let s=S0;s<K.SMAX;s+=14)for(let d=-345;d<=345;d+=23){at(s,d,o);const k=Math.floor(o.x/30)*100003+Math.floor(o.z/30),b=best.get(k);if(!b||Math.abs(d)<Math.abs(b[1]))best.set(k,[s,d,Math.floor(o.x/30),Math.floor(o.z/30)])}
   for(const c of best.values()){const k=Math.floor(c[0]/CH);let a=this.cells.get(k);if(!a)this.cells.set(k,a=[]);a.push(c)}
   let n=0;this.first={};for(let k=-2;k*CH<K.SMAX;k++){this.first[k]=n;if(this.zones.some(z=>z.s+z.w>k*CH&&z.s-z.w<(k+1)*CH))n+=34}}
+ /* village short cuts leave the highway on the left and come back further on */
+ cutAt(s){const c=this.cuts.find(c=>s>=c&&s<=c+CUTL);return c===undefined?null:c}
+ cutD(s,c){const u=s-c;return-(half(s)-1.6)-29*smooth(0,130,u)*(1-smooth(CUTL-130,CUTL,u))-2.2*Math.sin(u*.045)*smooth(120,180,u)*(1-smooth(CUTL-180,CUTL-120,u))}
  zone(s){let z=null,b=1e9;for(const q of this.zones){const d=Math.abs(s-q.s);if(d<q.w&&d<b){b=d;z=q}}return z}
  pad(s){let p=11;for(const z of this.zones)p=Math.max(p,11+26*(1-smooth(0,14,Math.abs(s-z.s)-z.w)));if(this.r.st.some(q=>q[3]==='x'&&Math.abs(q[0]-s)<290))p=46;return Math.max(p,half(s)+9)}
  /* raised footpaths run where there are shops */
@@ -24,14 +29,14 @@ export class Gen{constructor(){this.pl={uv:Array.from({length:64},(_,i)=>{const 
  free(a,b,k){return!this.res.some(r=>r[2]===k&&a<r[1]&&b>r[0])}
  *build(k){const a=k*CH,b=a+CH,w=this;const X={b:new B(),r:new B(),f:new B(),s:new B(),g:new B(),p:new B(),t:[],w,ob:[]};
   reseed(k*31+w.r.n.length*977+w.r.id.charCodeAt(0));
-  roadStrip(X,a,b);yield;footpath(X,a,b);yield;fields(X,w.cells.get(k)||[]);yield;
+  roadStrip(X,a,b);yield;footpath(X,a,b);yield;for(const c of w.cuts)if(c-50<b&&c+CUTL>a){village(X,c,a,b);yield}fields(X,w.cells.get(k)||[]);yield;
   for(const br of w.r.lm)if(br[2]==='bridge'&&br[0]>=a&&br[0]<b){bridge(X,br[0],br[3]);yield}
   for(const B_ of K.bigs())if(B_.s+B_.w+60>a&&B_.s-B_.w-60<b){bigBridge(X,B_,a,b,w.r.lm.find(l=>l[2]==='bigbridge'));yield}
   for(const B_ of K.bigs()){const s=B_.s-B_.w-TOLL;if(s>=a&&s<b){tollPlaza(X,s,w.r.lm.find(l=>l[2]==='bigbridge')[3]);yield}}
   for(const q of w.r.st)if(q[0]>=a&&q[0]<b){if(q[3]==='r')roundabout(X,q);if(q[3]==='T')terminal(X,q);yield}
   for(const q of w.r.st)if(q[3]==='x'&&Math.abs(q[0]-a-CH/2)<300+CH/2){interchange(X,q,a,b);yield}
   for(const q of w.r.st)if(q[3]!=='r'&&q[3]!=='x'){const g=q[0]-w.zones.find(z=>z.s===q[0]).w-12;if(g>=a&&g<b&&g>40&&!inBig(g))gantry(X,g,q[1],0)}else{const g=q[0]-(q[3]==='x'?210:88);if(g>=a&&g<b&&g>40)gantry(X,g,q[1],q[3])}
-  if(a<=0&&b>0)arch(X,0,w.eid?'ঈদ মোবারক':'রেস শুরু','বনপাড়া → '+w.r.n,w.eid?'#0b6b43':'#17191c','#e8c21c');if(a<=LEN&&b>LEN)arch(X,LEN,'সমাপ্ত',w.r.end+', '+w.r.n,'#a01616','#fff');yield;
+  if(a<=0&&b>0)arch(X,0,w.eid?'ঈদ মোবারক':'রেস শুরু',(w.r.from||'বনপাড়া')+' → '+w.r.n,w.eid?'#0b6b43':'#17191c','#e8c21c');if(a<=LEN&&b>LEN)arch(X,LEN,'সমাপ্ত',w.r.end+', '+w.r.n,'#a01616','#fff');yield;
   for(const l of w.lm)if(l[0]>=a&&l[0]<b){landmark(X,l);yield}
   // shops
   let n=w.first[k];for(const side of[-1,1])for(let s=a;s<b-3;){const z=w.zone(s+3);if(!z){s+=4;continue}const wd=Math.min(rnd(5.2,9.5),b-s);if(wd<4.5){s=b;break}if(w.free(s,s+wd,side)&&roundK(s+wd/2)<.45&&!inBig(s)){const edge=1-Math.abs(s-z.s)/z.w;building(X,s+wd/2,side,wd,z,edge,()=>shopName(n++));s+=wd+(rnd()<.14?rnd(1,3):0);yield}else s+=3}
@@ -52,7 +57,7 @@ export class World{
   if(!this.worker)this.gen=new Gen()}
  newGen(){const g=new Gen();if(this.r)g.load(this.r);return g}
  setNight(n){this.night=n;this.gmat.opacity=n;for(const c of this.chunks.values()){if(c.gl)c.gl.visible=n>.02;if(c.sm)c.sm.emissiveIntensity=n*.75}for(const p of this.pool)p.m.emissiveIntensity=n*.75}
- load(r){this.clear();this.r=r;this.pl.names(BUSN[r.id]||BUSN.natore,'বনপাড়া - '+r.n);this.job++;this.busy=null;this.info=this.info||new Gen();this.info.load(r,true);if(this.worker)this.worker.postMessage({job:this.job,load:r});else this.gen.load(r)}
+ load(r){this.clear();this.r=r;this.pl.names(BUSN[r.id]||BUSN.natore,(r.from||'বনপাড়া')+' - '+r.n);this.job++;this.busy=null;this.info=this.info||new Gen();this.info.load(r,true);if(this.worker)this.worker.postMessage({job:this.job,load:r});else this.gen.load(r)}
  obstacles(s){const c=this.chunks.get(Math.floor(s/CH));return c&&c.ob||[]}
  clear(){for(const k of[...this.chunks.keys()])this.drop(k)}
  drop(k){const c=this.chunks.get(k);if(!c)return;this.chunks.delete(k);c.dead=1;for(const m of c.meshes||[]){this.scene.remove(m);m.geometry.dispose()}if(c.slot)this.pool.push(c.slot)}
@@ -98,7 +103,7 @@ const CW=1/5;function roadStrip(X,a,b){const r=X.r,w=X.w;r.M.identity();const st
  // zebra crossings, reflective studs and km stones
  for(const z of w.zones)if(z.k!=='r')for(const o of[-40,45]){const s=z.s+o;if(s>=a&&s<b&&roundK(s)<.02&&!inBig(s)){L(X,s,0);const h=half(s)-.9,D=dualK(s)>.4;for(let d=-h;d<=h;d+=1.05)if(!D||Math.abs(d)>1)X.b.b(d,.012,0,.55,.012,3.2,'#e9e9e2');if(D)X.b.b(0,.012,0,1.3,.02,3.4,'#c9a08a','pave')}}
  for(let s=Math.ceil(a/12)*12;s<b;s+=12)if(roundK(s)<.02&&!w.zone(s)){for(const k of[-1,1]){L(X,s,k*(half(s)-.35));X.b.b(0,.01,0,.12,.03,.12,'#ff5a3c');X.g.rect(0,.06,.08,.3,.3,'#c03a20',GR)}}
- for(let s=Math.ceil(a/400)*400+60;s<b;s+=400)if(s>60&&s<LEN-60&&roundK(s)<.02&&!inBig(s)&&s>=a)milestone(X,s)}
+ for(let s=Math.ceil(a/400)*400+60;s<b;s+=400)if(s>60&&s<LEN-60&&roundK(s)<.02&&!inBig(s)&&s>=a&&w.cutAt(s)===null)milestone(X,s)}
 const bnd=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 /* highway stone: painted cap, road number and the distance to the next town and to the end */
 function milestone(X,s){const w=X.w,g=w.foot(s),b=L(X,s,-(half(s)+(g?2.1:1.9)),.16),km=K.realKm(s);const nx=w.r.st.find(q=>q[0]>s+40&&q[3]!=='o')||w.r.st[w.r.st.length-1],dn=Math.max(0,K.realKm(nx[0])-km),de=Math.max(0,w.r.km-km),f=v=>bnd(v<10?v.toFixed(1):Math.round(v));const S=1.25;
@@ -137,8 +142,15 @@ function*nature(X,a,b){const w=X.w,near=s=>K.bridges().some(q=>Math.abs(s-q)<26)
    if(rnd()<(beel?.03:.08)&&!near(s)&&w.free(s-10,s+10,k)&&!x)tree(X,s,k*rnd(z?48:34,170));if(rnd()<.028&&!z&&!near(s)&&!beel&&w.free(s-14,s+14,k)&&!x){const d=k*rnd(30,64);home(X,s,d);tree(X,s+8,d+k*6,'mango');tree(X,s-7,d+k*4,'banana');tree(X,s-3,d+k*9,pick(['palm','bamboo']))}
    if(rnd()<.016&&!z&&fr&&!near(s)&&!beel)cow(X,s,k*rnd(20,40));if(beel&&rnd()<.03&&!near(s)){F(X,s,k*rnd(30,110),GY);boat(X.b)}}if(++i%5===0)yield}
  // utility poles and wires
- const pd=s=>-(half(s)+(w.zone(s)?5.9:2.3));for(let s=Math.ceil(a/34)*34;s<b;s+=34){if(roundK(s)>.05||inBig(s)||K.bigs().some(q=>Math.abs(q.s-s)<q.w+130))continue;X.ob.push([s,pd(s),.25]);const o=at(s,pd(s));X.b.M.makeRotationY(o.yaw).setPosition(o.x,o.y,o.z);X.b.g('cyl6',0,4.1,0,.34,8.4,.34,'#bdbdb6').b(0,7.5,0,2,.12,.12,'#666');if(rnd()<.12)X.b.b(.5,5.4,0,.7,1,.6,'#7f8a8f');const s2=s+34;if(roundK(s2)<.05&&!K.bigs().some(q=>Math.abs(q.s-s2)<q.w+130)){X.b.M.identity();for(const x of[-.9,0,.9]){const p=at(s,pd(s)+x),q=at(s2,pd(s2)+x),A=[p.x,p.y+7.7,p.z],C=[q.x,q.y+7.7,q.z],m=[(A[0]+C[0])/2,(A[1]+C[1])/2-.75,(A[2]+C[2])/2];X.b.bar(A,m,.035,'#26282a','box').bar(m,C,.035,'#26282a','box')}}}
+ const pd=s=>-(half(s)+(w.zone(s)?5.9:2.3));for(let s=Math.ceil(a/34)*34;s<b;s+=34){if(roundK(s)>.05||inBig(s)||w.cutAt(s)!==null||K.bigs().some(q=>Math.abs(q.s-s)<q.w+130))continue;X.ob.push([s,pd(s),.25]);const o=at(s,pd(s));X.b.M.makeRotationY(o.yaw).setPosition(o.x,o.y,o.z);X.b.g('cyl6',0,4.1,0,.34,8.4,.34,'#bdbdb6').b(0,7.5,0,2,.12,.12,'#666');if(rnd()<.12)X.b.b(.5,5.4,0,.7,1,.6,'#7f8a8f');const s2=s+34;if(roundK(s2)<.05&&w.cutAt(s2)===null&&!K.bigs().some(q=>Math.abs(q.s-s2)<q.w+130)){X.b.M.identity();for(const x of[-.9,0,.9]){const p=at(s,pd(s)+x),q=at(s2,pd(s2)+x),A=[p.x,p.y+7.7,p.z],C=[q.x,q.y+7.7,q.z],m=[(A[0]+C[0])/2,(A[1]+C[1])/2-.75,(A[2]+C[2])/2];X.b.bar(A,m,.035,'#26282a','box').bar(m,C,.035,'#26282a','box')}}}
  for(let s=Math.ceil(a/190)*190;s<b;s+=190)if(!w.zone(s)&&!inBig(s)&&w.free(s-5,s+5,1)){const o=at(s,132),q=X.b;q.M.makeRotationY(o.yaw).setPosition(o.x,GY,o.z);for(const[x,z]of[[-3,-3],[3,-3],[3,3],[-3,3]]){q.bar([x,0,z],[x*.12,31,z*.12],.24,'#a9b1b6','box');q.bar([x,0,z],[-x*.62,12,z*.62],.12,'#a9b1b6','box')}for(const y of[19,24,29])q.b(0,y,0,11,.3,.35,'#a9b1b6')}}
+/* a dirt lane through the village: mud, a pond with a bamboo bridge, huts and ducks */
+function village(X,c,a,b){const w=X.w,mid=c+CUTL/2,y=(s,d)=>{const q=Math.abs(s-mid);return q<SANKO+5?GY+.5*(1-smooth(SANKO-2,SANKO+5,q)):gy(w,s,d)+.07},W=2.1;X.b.M.identity();
+ for(let s=Math.max(a,c);s<b&&s<c+CUTL-3;s+=4){const e=s+4,m=s+2,D0=w.cutD(s,c),D1=w.cutD(e,c),sk=Math.abs(m-mid)<SANKO,p=(q,d)=>{const o=at(q,d);return[o.x,y(q,d),o.z]};if(D0<-half(s)-.4||D1<-half(e)-.4){if(!sk){X.b.M.identity();X.b.flat([p(s,D0-W),p(s,D0+W),p(e,D1+W),p(e,D1-W)],m%24<8?'#b98f62':'#c49a6c',tileUV('sand'));for(const k of[-.75,.75])X.b.flat([p(s,D0+k-.25),p(s,D0+k+.25),p(e,D1+k+.25),p(e,D1+k-.25)].map(q=>[q[0],q[1]+.02,q[2]]),'#94704a',tileUV('plough'))}}}
+ for(const m of[c+185,c+CUTL-175])if(m>=a&&m<b){const o=at(m,w.cutD(m,c));for(let i=0;i<5;i++){const x=o.x+rnd(-1.4,1.4),z=o.z+rnd(-2.4,2.4),r=rnd(.9,1.7);X.b.M.identity();X.b.g('cyl24',x,gy(w,m,w.cutD(m,c))+.09,z,r*2,.02,r*2,i%2?'#5b432c':'#6d5236')}}
+ if(mid>=a&&mid<b){const o=L(X,mid,w.cutD(mid,c),0,GY);o.b(-3,.02,0,34,.05,SANKO*2-1,'#8fb7bd','water');for(let i=0;i<22;i++)o.bar([-1.5,.5,-SANKO+i],[1.5,.5,-SANKO+i],.15,i%2?'#c9a55a':'#b38f48','cyl6');for(const k of[-1,1]){o.bar([k*1.45,1.35,-SANKO-1],[k*1.45,1.35,SANKO+1],.09,'#b99a50','cyl6');for(let i=-2;i<3;i++)o.bar([k*1.45,-.3,i*5],[k*1.45,1.45,i*5],.11,'#a88843','cyl6')}for(let i=0;i<6;i++){const x=rnd(-14,-5),z=rnd(-7,7);o.g('sph',x,.24,z,.5,.32,.3,i%3?'#f6f3ea':'#8a6a44').bar([x+.2,.3,z],[x+.27,.55,z],.09,i%3?'#f6f3ea':'#2f6b4a').g('sph',x+.3,.6,z,.15,.14,.13,i%3?'#f6f3ea':'#2f6b4a').g('cone',x+.42,.59,z,.07,.12,.05,'#f0a020',0,0,-1.57)}}
+ for(let s=Math.ceil((c+70)/17)*17;s<c+CUTL-60;s+=17)if(s>=a&&s<b&&Math.abs(s-mid)>SANKO+7){const D=w.cutD(s,c);if(rnd()<.75)tree(X,s,D-rnd(5.4,8),pick(['banana','mango','palm','bamboo','mango']));if(D<-half(s)-17&&rnd()<.6)tree(X,s+7,D+rnd(5.6,7),pick(['banana','slim','flower']));if(s%51===0&&D<-30)home(X,s+4,D-rnd(12,15))}
+ {const g=c-26;if(g>=a&&g<b){const q=L(X,g,-(half(g)+2.6));for(const x of[-1.7,1.7])q.b(x,0,0,.14,3,.14,'#8a6238');sign(X,q,0,2.55,.1,4,.95,'গ্রামের শর্টকাট','বাঁয়ে কাঁচা রাস্তা',2)}}}
 function home(X,s,d){X.ob.push([s,d,4]);const b=F(X,s,d,gy(X.w,s,d)),t=rnd();if(t<.35){b.b(0,0,0,7,3.1,5,pick(WALL),'wall').b(0,3.1,0,7.5,.25,5.6,'#d9d4c6').pan(-2,.9,2.53,1.3,1.3,'#fff','win1').pan(2,.9,2.53,1.3,1.3,'#fff','win1').pan(0,0,2.53,1.1,2.2,'#fff','door');glow(X,-2,1,2.56,1,1.1);glow(X,2,1,2.56,1,1.1)}else{b.b(0,0,0,6.4,2.5,4,pick(['#c9d0d2','#d8a878','#a9bcc4']),'tin').g('roof',0,2.4,0,7.4,1.6,5.4,pick(TIN),0,0,0,'tin').pan(0,0,2.03,1,2,'#fff','door').pan(-2,.9,2.03,.9,.9,'#fff','win1');glow(X,-2,.9,2.06,.9,.9);if(rnd()<.6)b.g('cone',5.4,1.5,0,3.6,3.2,3.6,'#e0bb5c').g('cyl',5.4,.5,0,3,1,3,'#d2ab4c')}if(rnd()<.5)person(b,rnd(-3,3),0,4,pick(SHIRT),pick(BOT))}
 function cow(X,s,d){X.ob.push([s,d,.9]);const b=F(X,s,d,gy(X.w,s,d)),c=pick(['#a8703f','#eee6d8','#2f2925','#c98f5a']);b.M.multiply(new T.Matrix4().makeRotationY(rnd(6)));b.g('cap',0,1,0,.62,1.05,.62,c,0,0,1.5708).g('sph',-.55,1.2,0,.7,.6,.55,c).bar([-.8,1.2,0],[-1.1,1.4,0],.3,c,'cap').g('cap',-1.3,1.38,0,.26,.35,.26,c,0,0,1.2).bar([-1.15,1.55,-.1],[-1.12,1.75,-.22],.05,'#e0d8c0').bar([-1.15,1.55,.1],[-1.12,1.75,.22],.05,'#e0d8c0').bar([.85,1.1,0],[.95,.5,0],.05,c);for(const x of[-.6,.6])for(const z of[-.2,.2])b.bar([x,.9,z],[x,0,z],.13,c)}
 const boat=b=>{const r=rnd(3);b.M.multiply(new T.Matrix4().makeRotationY(r));b.g('sph',0,.2,0,6.4,.9,1.5,'#4a3423').b(0,.42,0,5,.06,1,'#8a6238').g('cyl',.6,.6,0,1.3,2,1.3,'#c9a05a',0,0,1.5708);sit(b,-2,.45,0,'#c33')};

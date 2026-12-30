@@ -19,7 +19,7 @@ export const inBig=s=>BIGS.find(b=>Math.abs(s-b.s)<b.w+20);
 export const roundK=s=>{let k=0;for(const r of RD){const d=Math.abs(s-r);if(d<62)k=Math.max(k,1-smooth(10,62,d))}return k};
 /* a divider runs through every town, and along the real dual carriageways */
 export const townK=s=>{let k=0;for(const[c,w]of TW){const d=Math.abs(s-c);if(d<w+40)k=Math.max(k,1-smooth(w-8,w+38,d))}return k};
-export const dualK=s=>{const a=RT.dual?smooth(RT.dual,RT.dual+60,s):0;return Math.max(a,inBig(s)?0:townK(s))*(1-roundK(s))};
+export const dualK=s=>{const a=RT.dual?smooth(RT.dual,RT.dual+60,s):RT.dualR?1-smooth(RT.dualR-60,RT.dualR,s):0;return Math.max(a,inBig(s)?0:townK(s))*(1-roundK(s))};
 /* openings in the divider, so nobody is trapped on the wrong side */
 export const gapAt=s=>((s%300)+300)%300<18;
 export const half=s=>9.6+2*dualK(s)+10.4*roundK(s);

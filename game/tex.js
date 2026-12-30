@@ -97,6 +97,15 @@ export function plates(){const[c,x]=cv(2048,2048),U=[];x.textAlign='center';x.te
  return{tex,uv:U,names}}
 /* uv of the long strips: 0-7 bus companies, 8-15 truck sayings */
 export const strips=Array.from({length:16},(_,i)=>{const X=(i%2)*1024,Y=1024+(i>>1)*128;return[(X+3)/2048,1-(Y+125)/2048,(X+1021)/2048,1-(Y+3)/2048]});
+/* bought jerseys carry a printed back */
+export function shirtArt(x,a,X,Y){x.save();x.translate(X,Y);x.beginPath();x.rect(0,0,256,256);x.clip();const F=(c)=>{x.fillStyle=c;x.fillRect(0,0,256,256)};let k='#fff';
+ if(a==='flag'){F('#0b6b43');x.fillStyle='#e0262e';x.beginPath();x.arc(128,130,86,0,7);x.fill()}
+ if(a==='tiger'){F('#ee8a1c');x.fillStyle='#17191c';for(let i=0;i<9;i++)for(const s of[0,1]){x.save();if(s){x.translate(256,0);x.scale(-1,1)}x.beginPath();x.moveTo(0,i*30-6);x.quadraticCurveTo(50,i*30+4,84,i*30+24);x.quadraticCurveTo(46,i*30+22,0,i*30+12);x.fill();x.restore()}}
+ if(a==='wave'){F('#0d4a7a');['#1a6aa4','#2a90c8','#7fd0e6'].forEach((c,j)=>{x.fillStyle=c;x.beginPath();x.moveTo(0,256);for(let i=0;i<=256;i+=8)x.lineTo(i,120+j*46+Math.sin(i*.05+j*1.6)*13);x.lineTo(256,256);x.fill()})}
+ if(a==='star'){F('#12163a');for(let i=0;i<70;i++){const u=(i*73)%256,v=(i*131)%256;x.fillStyle=i%5?'#ffffffcc':'#ffd24a';x.beginPath();x.arc(u,v,i%5?1.6:3.4,0,7);x.fill()}x.fillStyle='#ffe9a8';x.beginPath();x.arc(212,40,20,0,7);x.fill();x.fillStyle='#12163a';x.beginPath();x.arc(203,34,18,0,7);x.fill()}
+ if(a==='alpona'){F('#a3162a');x.strokeStyle='#fff6e0';x.lineWidth=5;for(const r of[60,92,112]){x.beginPath();for(let i=0;i<=120;i++){const q=i/120*6.2832,R=r+Math.sin(q*12)*7;x.lineTo(128+Math.cos(q)*R,130+Math.sin(q)*R)}x.stroke()}}
+ if(a==='fire'){F('#17191c');['#c8231c','#f07a1c','#ffd24a'].forEach((c,j)=>{x.fillStyle=c;x.beginPath();x.moveTo(0,256);for(let i=0;i<=8;i++){x.lineTo(i*32,(i%2?96:176)+j*38);}x.lineTo(256,256);x.fill()})}
+ x.restore();return k}
 /* jersey backs: 32 cells, repainted when a name or number changes */
 export function backs(){const[c,x]=cv(2048,1024);const tex=fin(c);const cell=i=>{const X=(i%8)*256,Y=(i/8|0)*256;return[(X+3)/2048,1-(Y+253)/1024,(X+253)/2048,1-(Y+3)/1024]};const dark=h=>{const n=parseInt(h.slice(1),16);return((n>>16)*.3+(n>>8&255)*.59+(n&255)*.11)>140};
- const paint=(i,name,num,txt,shirt)=>{const X=(i%8)*256,Y=(i/8|0)*256,k=dark(shirt)?'#14181c':'#ffffff';x.clearRect(X,Y,256,256);x.fillStyle=k;x.textAlign='center';x.textBaseline='middle';const f=(t,y,s,w)=>{x.font=`700 ${s}px NS`;const m=x.measureText(t).width;if(m>w)x.font=`700 ${s*w/m|0}px NS`;x.fillText(t,X+128,Y+y)};f(name,40,36,180);f(num,130,124,190);x.fillRect(X+38,Y+196,180,3);f(txt,222,28,206);tex.needsUpdate=true};return{tex,cell,paint}}
+ const paint=(i,name,num,txt,shirt,art)=>{const X=(i%8)*256,Y=(i/8|0)*256;let k=dark(shirt)?'#14181c':'#ffffff';x.clearRect(X,Y,256,256);if(art&&art!=='none')k=shirtArt(x,art,X,Y);x.fillStyle=k;x.textAlign='center';x.textBaseline='middle';const f=(t,y,s,w)=>{x.font=`700 ${s}px NS`;const m=x.measureText(t).width;if(m>w)x.font=`700 ${s*w/m|0}px NS`;x.fillText(t,X+128,Y+y)};f(name,40,36,180);f(num,130,124,190);x.fillRect(X+38,Y+196,180,3);f(txt,222,28,206);tex.needsUpdate=true};return{tex,cell,paint}}

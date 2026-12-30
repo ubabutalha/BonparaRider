@@ -8,6 +8,15 @@ public class Main extends Activity implements SensorEventListener{
   @JavascriptInterface public boolean sensor(){return live;}
   @JavascriptInterface public void say(String t){try{if(voice&&tts!=null)tts.speak(t,TextToSpeech.QUEUE_FLUSH,null,"g");}catch(Exception e){}}
   @JavascriptInterface public void say2(String t,float pitch,float rate){try{if(voice&&tts!=null){tts.setPitch(Math.max(.6f,Math.min(1.5f,pitch)));tts.setSpeechRate(.96f*Math.max(.7f,Math.min(1.3f,rate)));tts.speak(t,TextToSpeech.QUEUE_FLUSH,null,"g");}}catch(Exception e){}}
+  @JavascriptInterface public void hush(){try{if(tts!=null)tts.stop();}catch(Exception e){}}
+  /* what the phone is, for the graphics test */
+  @JavascriptInterface public String info(){try{android.app.ActivityManager.MemoryInfo m=new android.app.ActivityManager.MemoryInfo();((android.app.ActivityManager)getSystemService(ACTIVITY_SERVICE)).getMemoryInfo(m);org.json.JSONObject o=new org.json.JSONObject();o.put("model",Build.MODEL);o.put("release",Build.VERSION.RELEASE);o.put("sdk",Build.VERSION.SDK_INT);o.put("cores",Runtime.getRuntime().availableProcessors());o.put("ram",Math.round(m.totalMem/1.0e8)/10.0);return o.toString();}catch(Exception e){return "{}";}}
+  /* race with friends on the same hotspot */
+  @JavascriptInterface public boolean netOpen(boolean host){lock(true);return net.open(host,new Net.Binder(){public void bind(DatagramSocket s){wifi(s);}});}
+  @JavascriptInterface public String netPoll(){return net.poll();}
+  @JavascriptInterface public void netSend(String to,String m){net.send(to,m);}
+  @JavascriptInterface public void netClose(){net.close();lock(false);}
+  @JavascriptInterface public void netSettings(final boolean host){runOnUiThread(new Runnable(){public void run(){try{startActivity(host?new Intent().setClassName("com.android.settings","com.android.settings.TetherSettings"):new Intent(android.provider.Settings.ACTION_WIFI_SETTINGS));}catch(Exception e){try{startActivity(new Intent(android.provider.Settings.ACTION_WIRELESS_SETTINGS));}catch(Exception x){}}}});}
   /* pictures and clips made in the game: hand to any app, or keep in the gallery */
   @JavascriptInterface public void share(String b64,String mime,String name,String text){try{File f=Files.put(Main.this,name,android.util.Base64.decode(b64,0));final Intent i=new Intent(Intent.ACTION_SEND).setType(mime).putExtra(Intent.EXTRA_STREAM,Files.uri(Main.this,f)).putExtra(Intent.EXTRA_TEXT,text).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);i.setClipData(android.content.ClipData.newRawUri("",Files.uri(Main.this,f)));runOnUiThread(new Runnable(){public void run(){try{startActivity(Intent.createChooser(i,null));}catch(Exception e){}}});}catch(Exception e){}}
   @JavascriptInterface public boolean canSave(){return Build.VERSION.SDK_INT>=29;}
@@ -23,7 +32,11 @@ public class Main extends Activity implements SensorEventListener{
   getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
   if(Build.VERSION.SDK_INT>=28){WindowManager.LayoutParams p=getWindow().getAttributes();p.layoutInDisplayCutoutMode=WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;getWindow().setAttributes(p);}
   make();sm=(SensorManager)getSystemService(SENSOR_SERVICE);if(sm!=null){sensor=sm.getDefaultSensor(Sensor.TYPE_GRAVITY);fused=sensor!=null&&sm.getDefaultSensor(Sensor.TYPE_GYROSCOPE)!=null;if(!fused){Sensor a=sm.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);if(a!=null)sensor=a;}}try{speech(null);}catch(Exception e){}hide();}
- private volatile boolean busy;
+ private volatile boolean busy;private final Net net=new Net();private android.net.wifi.WifiManager.MulticastLock ml;private android.net.wifi.WifiManager.WifiLock wl;
+ /* a hotspot without internet: Android would send our messages out over mobile data, so tie them to the Wi-Fi */
+ private void wifi(DatagramSocket s){try{android.net.ConnectivityManager c=(android.net.ConnectivityManager)getSystemService(CONNECTIVITY_SERVICE);for(android.net.Network n:c.getAllNetworks()){android.net.NetworkCapabilities k=c.getNetworkCapabilities(n);if(k!=null&&k.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI)&&!k.hasTransport(android.net.NetworkCapabilities.TRANSPORT_VPN)){n.bindSocket(s);return;}}}catch(Exception e){}}
+ /* keep the radio awake while friends are racing */
+ @SuppressWarnings("deprecation") private synchronized void lock(boolean on){try{android.net.wifi.WifiManager w=(android.net.wifi.WifiManager)getApplicationContext().getSystemService(WIFI_SERVICE);if(on){if(ml==null){ml=w.createMulticastLock("bonpara");ml.setReferenceCounted(false);wl=w.createWifiLock(Build.VERSION.SDK_INT>=29?android.net.wifi.WifiManager.WIFI_MODE_FULL_LOW_LATENCY:android.net.wifi.WifiManager.WIFI_MODE_FULL_HIGH_PERF,"bonpara");wl.setReferenceCounted(false);}ml.acquire();wl.acquire();}else if(ml!=null){ml.release();wl.release();}}catch(Exception e){}}
  private void tell(final String s,final int p){runOnUiThread(new Runnable(){public void run(){w.evaluateJavascript("window.onUpd&&onUpd('"+s+"',"+p+")",null);}});}
  /* new versions come only from the maker's own GitHub, are checked against the published SHA-256, and Android itself refuses any file not signed with the same key */
  private void fetch(String u,String sha)throws Exception{if(!(u.startsWith("https://ubabutalha.github.io/")||u.startsWith("https://github.com/ubabutalha/"))||sha.length()!=64){tell("fail",0);return;}
@@ -44,8 +57,8 @@ public class Main extends Activity implements SensorEventListener{
  @SuppressWarnings("deprecation") private void hide(){getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY|View.SYSTEM_UI_FLAG_FULLSCREEN|View.SYSTEM_UI_FLAG_HIDE_NAVIGATION|View.SYSTEM_UI_FLAG_LAYOUT_STABLE|View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN|View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);}
  @Override public void onWindowFocusChanged(boolean f){super.onWindowFocusChanged(f);if(f)hide();}
  @Override protected void onResume(){super.onResume();if(tts!=null&&!voice)try{tts.shutdown();speech(null);}catch(Exception e){}w.onResume();if(sensor!=null)sm.registerListener(this,sensor,SensorManager.SENSOR_DELAY_GAME);w.evaluateJavascript("window.onShow&&onShow()",null);}
- @Override protected void onPause(){if(sensor!=null)sm.unregisterListener(this);w.evaluateJavascript("window.onHide&&onHide()",null);w.onPause();super.onPause();}
- @Override protected void onDestroy(){if(tts!=null)tts.shutdown();w.destroy();super.onDestroy();}
+ @Override protected void onPause(){if(sensor!=null)sm.unregisterListener(this);w.evaluateJavascript("window.onHide&&onHide()",null);if(tts!=null)try{tts.stop();}catch(Exception e){}w.onPause();super.onPause();}
+ @Override protected void onDestroy(){net.close();lock(false);if(tts!=null)tts.shutdown();w.destroy();super.onDestroy();}
  @SuppressWarnings("deprecation") @Override public void onBackPressed(){w.evaluateJavascript("window.onBack?onBack():'exit'",new ValueCallback<String>(){public void onReceiveValue(String r){if(r==null||r.contains("exit")||r.equals("null"))finish();}});}
  @SuppressWarnings("deprecation") @Override public void onSensorChanged(SensorEvent e){/* gravity from the gyro is already steady; a bare accelerometer needs calming */ float k=first?1f:fused?.7f:.26f;first=false;gx+=(e.values[0]-gx)*k;gy+=(e.values[1]-gy)*k;gz+=(e.values[2]-gz)*k;float x=gx,y=gy,z=gz,sx,sy;switch(getWindowManager().getDefaultDisplay().getRotation()){case Surface.ROTATION_90:sx=-y;sy=x;break;case Surface.ROTATION_270:sx=y;sy=-x;break;case Surface.ROTATION_180:sx=-x;sy=-y;break;default:sx=x;sy=y;}
   float a=(float)Math.toDegrees(Math.atan2(-sx,Math.hypot(sy,z)));roll=a;live=true;}

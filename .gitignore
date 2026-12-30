@@ -47,3 +47,4 @@ android/out/
 *.keystore
 data/m_*.json
 !download/*.apk
+game/pics.js
