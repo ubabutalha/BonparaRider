@@ -1,0 +1,3 @@
+import bd.talha.bonparanatore.Net;import java.io.*;
+/* drives the real Net class from a test: lines on stdin, answers on stdout */
+public class Peer{public static void main(String[] a)throws Exception{final Net n=new Net();BufferedReader r=new BufferedReader(new InputStreamReader(System.in,"UTF-8"));PrintStream o=new PrintStream(System.out,true,"UTF-8");String l;while((l=r.readLine())!=null){if(l.equals("O1"))o.println("="+n.open(true,null));else if(l.equals("O0"))o.println("="+n.open(false,null));else if(l.equals("C"))n.close();else if(l.equals("P")){o.print(n.poll());o.println(".");}else{int i=l.indexOf(' ',2);n.send(l.substring(2,i),l.substring(i+1));}}}}

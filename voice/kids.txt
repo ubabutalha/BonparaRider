@@ -1,0 +1,293 @@
+[friendly] বন্ধু, হেলমেট পরেছো তো?
+[long pause]
+[cheerful] এই তো পরছি!
+[long pause]
+[friendly] ফিতাটা লাগিয়েছো?
+[long pause]
+[cheerful] হ্যাঁ, টাইট করে লাগিয়েছি!
+[long pause]
+[friendly] চমৎকার! চলো, সাবধানে যাই।
+[long pause]
+[friendly] রাস্তায় নামার আগে কী পরতে হয়?
+[long pause]
+[cheerful] হেলমেট!
+[long pause]
+[friendly] লাল বাতি জ্বললে কী করি?
+[long pause]
+[cheerful] থেমে যাই!
+[long pause]
+[friendly] বাহ, তুমি তো সব জানো! চলো।
+[long pause]
+[cheerful] দারুণ! সুন্দরভাবে পার হলে!
+[long pause]
+[cheerful] বাহ, কত ভালো চালাও তুমি!
+[long pause]
+[cheerful] ধন্যবাদ ভাইয়া, আমাকে পথ দেওয়ার জন্য!
+[long pause]
+[cheerful] আস্তে আস্তে, সাবধানে এগিয়ে যাই!
+[long pause]
+[cheerful] হাত নাড়ো, বন্ধুকে সালাম দাও!
+[long pause]
+[cheerful] ডান পাশ দিয়ে পার হয়েছো, একদম ঠিক!
+[long pause]
+[cheerful] আরেকটু এগোলেই সামনে সুন্দর গ্রাম!
+[long pause]
+[cheerful] বন্ধুরাও ভালো চালায়, আমরাও ভালো চালাই!
+[long pause]
+[excited] উড়ে চলো, পঙ্খিরাজ!
+[long pause]
+[excited] শক্ত করে হ্যান্ডেল ধরো!
+[long pause]
+[excited] ইয়াহু! কী মজা!
+[long pause]
+[excited] অভিনন্দন! তুমি আজকের সেরা চালক!
+[long pause]
+[excited] দারুণ! তুমি খুব সুন্দর চালিয়েছো!
+[long pause]
+[warm] খুব ভালো খেলেছো! শেষ পর্যন্ত পৌঁছানোই আসল জয়।
+[long pause]
+[warm] সাবাশ! সবাই মিলে পৌঁছে গেছি।
+[long pause]
+[gentle] ওহো! কিছু হয়নি, চলো আবার উঠি।
+[long pause]
+[gentle] হেলমেট ছিল বলে মাথা বেঁচে গেল!
+[long pause]
+[gentle] পড়ে গেলে ভয় নেই, আবার চেষ্টা করি।
+[long pause]
+[gentle] একটু আস্তে চালালে আর পড়বো না।
+[long pause]
+[gentle] ধুলো ঝেড়ে উঠে পড়ো, তুমি পারবে!
+[long pause]
+[gentle] সামনে তাকিয়ে চালাই, তাহলে ধাক্কা লাগবে না।
+[long pause]
+[gentle] রিকশা আস্তে চলে, একটু জায়গা দিই।
+[long pause]
+[gentle] রিকশাওয়ালা চাচা অনেক কষ্ট করেন, তাঁকে আগে যেতে দিই।
+[long pause]
+[gentle] ভ্যানে সবজি আছে, সাবধানে পাশ কাটাই।
+[long pause]
+[gentle] দুঃখিত চাচা! এবার দূর দিয়ে যাবো।
+[long pause]
+[gentle] গরু রাস্তায়! থেমে ওকে পার হতে দিই।
+[long pause]
+[gentle] গরু আমাদের দুধ দেয়, ওকে ভয় দেখাই না।
+[long pause]
+[gentle] ছোট্ট ছাগলছানা! আস্তে, আস্তে।
+[long pause]
+[gentle] ছাগল হঠাৎ দৌড় দেয়, তাই দূরে থাকি।
+[long pause]
+[playful] কুকুর দেখলে গতি কমাই, হর্ন দিই না।
+[long pause]
+[playful] ঘেউ ঘেউ! ও বলছে, আস্তে চালাও।
+[long pause]
+[calm] বাস অনেক বড়, তার থেকে দূরে থাকি।
+[long pause]
+[calm] বাসের পেছনে থাকলে সামনে দেখা যায় না, তাই ফাঁক রাখি।
+[long pause]
+[calm] ট্রাকের চালক পাশের ছোট বাইক দেখতে পান না, তাই দূরে থাকি।
+[long pause]
+[calm] সামনে গাড়ি আছে, একটু ব্রেক ধরি।
+[long pause]
+[calm] সবাই মিলে রাস্তা ভাগ করে চলি।
+[long pause]
+[gentle] মানুষ আগে, বাইক পরে। থেমে ওদের পার হতে দিই।
+[long pause]
+[gentle] দাদু রাস্তা পার হচ্ছেন, একটু দাঁড়াই।
+[long pause]
+[gentle] ফুটপাত হাঁটার জায়গা। চলো রাস্তায় ফিরি।
+[long pause]
+[surprised] রাস্তায় গর্ত! দেখে পাশ কাটাই।
+[long pause]
+[cheerful] সালাম! তোমরা কি হেলমেট পরেছো?
+[long pause]
+[cheerful] খুব ভালো! সাবধানে যাও।
+[long pause]
+[gentle] বড় হলে লাইসেন্স করে তবেই বাইক চালাবো।
+[long pause]
+[calm] পুলিশ থামতে বললে থামতে হয়।
+[long pause]
+[surprised] তেল ফুরিয়ে গেছে, পাম্পে যাই।
+[long pause]
+[cheerful] বন্ধুরা, শুরু হলো ছোটদের রেডিও! আজ আমরা রাস্তার নিয়ম শিখবো।
+[long pause]
+[cheerful] মনে রেখো বন্ধুরা, আঠারো বছরের আগে আসল রাস্তায় বাইক চালানো যায় না।
+[long pause]
+[cheerful] বলো তো বন্ধুরা, হেলমেট কোথায় পরি? হ্যাঁ, মাথায়!
+[long pause]
+[cheerful] রাস্তা পার হওয়ার আগে ডানে দেখি, বামে দেখি, আবার ডানে দেখি।
+[long pause]
+[cheerful] রাস্তায় ময়লা ফেলি না, ময়লার ঝুড়িতে ফেলি।
+[long pause]
+[excited] চলো গ্রামের পথে! পুকুর আর হাঁস দেখি।
+[long pause]
+[cheerful] এবার তিনটা মজার প্রশ্ন!
+[long pause]
+[excited] একদম ঠিক! একটা তারা পেলে।
+[long pause]
+[excited] সাবাশ! তুমি রাস্তার বন্ধু।
+[long pause]
+[excited] ঠিক বলেছো!
+[long pause]
+[gentle] আরেকবার ভেবে দেখি। ঠিক উত্তরটা হলো,
+[long pause]
+[gentle] কাছাকাছি হয়েছে! ঠিক উত্তরটা হলো,
+[long pause]
+[excited] নতুন লেভেল খুলে গেছে!
+[long pause]
+[gentle] আর পাঁচ মিনিট খেলা বাকি।
+[long pause]
+[warm] আজকের মতো অনেক খেলা হলো! এবার চোখ দুটোকে একটু বিশ্রাম দাও। কাল আবার দেখা হবে!
+[long pause]
+[friendly] সামনে স্কুল। ছোটরা রাস্তা পার হয়, তাই আস্তে চলি।
+[long pause]
+[friendly] সাদা দাগ মানে মানুষ পার হওয়ার জায়গা। এখানে থেমে দেখি।
+[long pause]
+[friendly] সামনে বাতি আছে। লাল মানে থামো, হলুদ মানে তৈরি হও, সবুজ মানে চলো।
+[long pause]
+[friendly] সামনে হাসপাতাল। রোগীরা বিশ্রাম নিচ্ছেন, হর্ন বাজাই না।
+[long pause]
+[friendly] সামনে গোলচত্বর। বাম দিক দিয়ে ঘুরে যাই।
+[long pause]
+[friendly] সামনে সেতু। গতি কমাই, পাশ কাটাই না।
+[long pause]
+[friendly] সামনে তেলের পাম্প। গাড়ি এখানে তেল নেয়।
+[long pause]
+[friendly] রাস্তায় গরু-ছাগল আসতে পারে। চোখ খোলা রাখি।
+[long pause]
+[friendly] সামনে রাস্তা বামে বেঁকেছে। আগে থেকেই গতি কমাই।
+[long pause]
+[friendly] সামনে রাস্তা ডানে বেঁকেছে। আগে থেকেই গতি কমাই।
+[long pause]
+[friendly] এখানে চল্লিশের বেশি গতিতে চালানো মানা।
+[long pause]
+[friendly] এই চিহ্ন দেখলে হর্ন বাজাই না।
+[long pause]
+[friendly] থামুন লেখা দেখলে পুরোপুরি থেমে যাই।
+[long pause]
+[curious] লাল বাতি জ্বললে কী করবে?
+[long pause]
+[curious] সবুজ বাতি জ্বললে কী করবে?
+[long pause]
+[curious] হলুদ বাতি কী বলে?
+[long pause]
+[curious] এই চিহ্ন দেখলে কী করবে?
+[long pause]
+[curious] এই সাদা দাগ দিয়ে কারা পার হয়?
+[long pause]
+[curious] হাসপাতালের সামনে কী করবো না?
+[long pause]
+[curious] গোলচত্বর কোন দিক দিয়ে ঘুরি?
+[long pause]
+[curious] সেতুর ওপর কী করি?
+[long pause]
+[curious] এই চিহ্ন কী বলে?
+[long pause]
+[curious] এই চিহ্নের মানে কী?
+[long pause]
+[curious] রাস্তা কোন দিকে বেঁকেছে?
+[long pause]
+[curious] চল্লিশ লেখা চিহ্নের মানে কী?
+[long pause]
+[curious] এখানে কী পাওয়া যায়?
+[long pause]
+[curious] বাইকে উঠলে মাথায় কী পরি?
+[long pause]
+[curious] বাংলাদেশে রাস্তার কোন পাশ দিয়ে গাড়ি চলে?
+[long pause]
+[curious] রাস্তা পার হওয়ার আগে কী করি?
+[long pause]
+[curious] হাঁটার জায়গাকে কী বলে?
+[long pause]
+[curious] বিপদে পড়লে কোন নম্বরে ফোন করি?
+[long pause]
+[curious] কত বছর হলে বাইকের লাইসেন্স করা যায়?
+[long pause]
+[curious] অ্যাম্বুলেন্স এলে কী করি?
+[long pause]
+[clear] থামবো।
+[long pause]
+[clear] দেখে শুনে চলবো।
+[long pause]
+[clear] থামার জন্য তৈরি হও।
+[long pause]
+[clear] আস্তে চালাবো।
+[long pause]
+[clear] মানুষ।
+[long pause]
+[clear] হর্ন বাজাবো না।
+[long pause]
+[clear] বাম দিক দিয়ে।
+[long pause]
+[clear] গতি কমাই।
+[long pause]
+[clear] গরু-ছাগল আসতে পারে।
+[long pause]
+[clear] হর্ন বাজানো মানা।
+[long pause]
+[clear] পুরোপুরি থামবো।
+[long pause]
+[clear] বামে।
+[long pause]
+[clear] ডানে।
+[long pause]
+[clear] চল্লিশ এর বেশি গতি মানা।
+[long pause]
+[clear] তেল।
+[long pause]
+[clear] হেলমেট।
+[long pause]
+[clear] বাম পাশ।
+[long pause]
+[clear] ডানে-বামে দেখি।
+[long pause]
+[clear] ফুটপাত।
+[long pause]
+[clear] নয় নয় নয়।
+[long pause]
+[clear] আঠারো।
+[long pause]
+[clear] পথ ছেড়ে দিই।
+[long pause]
+[storytelling] নাটোর শহর গড়ে উঠেছে এই নদের পাড়ে।
+[long pause]
+[storytelling] বড়াল হলো পদ্মার একটা শাখা, রাজশাহী থেকে বয়ে এসেছে।
+[long pause]
+[storytelling] নাটোর কাঁচাগোল্লা আর রানী ভবানীর রাজবাড়ির জন্য বিখ্যাত।
+[long pause]
+[storytelling] কবি জীবনানন্দ দাশের কবিতার বনলতা সেনের বাড়ি এই নাটোরে।
+[long pause]
+[storytelling] দিঘাপতিয়ার রাজবাড়ি। এখন এটা প্রধানমন্ত্রীর উত্তরাঞ্চলের বাসভবন।
+[long pause]
+[storytelling] বাংলাদেশের সবচেয়ে বড় বিল। বর্ষায় দেখতে সাগরের মতো লাগে।
+[long pause]
+[storytelling] এই এলাকার লিচু সারা দেশে বিখ্যাত।
+[long pause]
+[storytelling] এখানে বাংলাদেশের প্রথম পারমাণবিক বিদ্যুৎকেন্দ্র।
+[long pause]
+[storytelling] পদ্মার ওপর প্রায় এক দশমিক আট কিলোমিটার লম্বা। পাশেই একশো বছরের পুরোনো হার্ডিঞ্জ ব্রিজ।
+[long pause]
+[storytelling] লালন শাহের আখড়া আর রবীন্দ্রনাথের শিলাইদহ কুঠিবাড়ি এই জেলায়।
+[long pause]
+[storytelling] পাবনার এই কলেজ শুরু হয়েছিল আঠারোশো আটানব্বই সালে।
+[long pause]
+[storytelling] পাবনা তাঁতের শাড়ি, লুঙ্গি আর ঘিয়ের জন্য পরিচিত।
+[long pause]
+[storytelling] এখানে রাজবাড়ি আর টেরাকোটার কাজ করা অনেকগুলো পুরোনো মন্দির আছে।
+[long pause]
+[storytelling] আমের মৌসুমে এখানে দেশের বড় আমের হাটগুলোর একটা বসে।
+[long pause]
+[storytelling] আম আর সিল্কের শহর। দেশের সবচেয়ে পুরোনো জাদুঘর, বরেন্দ্র জাদুঘর এখানেই।
+[long pause]
+[storytelling] দইয়ের শহর। কাছেই মহাস্থানগড়, আড়াই হাজার বছরের পুরোনো নগর।
+[long pause]
+[storytelling] কাছেই নবরত্ন মন্দির। এই মোড় থেকে উত্তরবঙ্গের পথগুলো ভাগ হয়।
+[long pause]
+[storytelling] প্রায় চার দশমিক আট কিলোমিটার লম্বা। উনিশশো আটানব্বই সালে চালু হয়েছে।
+[long pause]
+[storytelling] পোড়াবাড়ির চমচম আর তাঁতের শাড়ির জন্য বিখ্যাত।
+[long pause]
+[storytelling] দানবীর রণদাপ্রসাদ সাহার গড়া কুমুদিনী হাসপাতাল এখানে।
+[long pause]
+[storytelling] এখানে জাতীয় স্মৃতিসৌধ, মুক্তিযুদ্ধের শহীদদের স্মরণে।
+[long pause]
+[storytelling] বাংলাদেশের রাজধানী, চারশো বছরের পুরোনো শহর।

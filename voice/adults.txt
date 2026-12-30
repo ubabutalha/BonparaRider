@@ -1,0 +1,473 @@
+[friendly] ভাই, হেলমেট পরছেন?
+[long pause]
+[calm] লাইসেন্স, ট্যাক্স টোকেন সাথে আছে তো?
+[long pause]
+[calm] ঠিক আছে, অনুমতি দিলাম। সাবধানে যান!
+[long pause]
+[stern] ও ভাই, মাথা খালি ক্যান? হেলমেট কই?
+[long pause]
+[stern] কাগজপত্র? লাইসেন্স, ইন্স্যুরেন্স?
+[long pause]
+[cheerful] বাহ! তাইলে লাইনে দাঁড়ান, এখনই ছাড়তেছি!
+[long pause]
+[stern] হেলমেট ছাড়া কিন্তু ছাড়মু না ভাই!
+[long pause]
+[stern] লাইসেন্স আর ট্যাক্স টোকেন দেখি।
+[long pause]
+[cheerful] মাশাল্লাহ! যান, অনুমতি দিলাম!
+[long pause]
+[warning] সামনে পুলিশ আছে কিন্তু! নিজের দায়িত্বে যান!
+[long pause]
+[cheerful] এই যে ভাই, পরতেছি!
+[long pause]
+[cheerful] সব রেডি ভাই, একদম ফিট!
+[long pause]
+[proud] এই দেখো, পরে ফেললাম!
+[long pause]
+[proud] পকেটে আছে সব, টেনশন নাই!
+[long pause]
+[confident] আরে ভাই, এইটা ছাড়া আমি উঠিই না!
+[long pause]
+[cheerful] এই নেন, সব ঠিকঠাক!
+[long pause]
+[embarrassed] ইয়ে... কাগজটা এইবার নবায়ন করা হয় নাই ভাই!
+[long pause]
+[loud] এক।
+[long pause]
+[loud] দুই।
+[long pause]
+[loud] তিন।
+[long pause]
+[loud] চার।
+[long pause]
+[shouting] চলো!
+[long pause]
+[excited] বনপাড়া থেকে নাটোর।
+[long pause]
+[excited] বনপাড়া থেকে পাবনা।
+[long pause]
+[excited] বনপাড়া থেকে কুষ্টিয়া।
+[long pause]
+[excited] বনপাড়া থেকে রাজশাহী।
+[long pause]
+[excited] বনপাড়া থেকে বগুড়া।
+[long pause]
+[excited] বনপাড়া থেকে ঢাকা।
+[long pause]
+[teasing] ভাই তুমি থাকো, আমি চলে গেলাম!
+[long pause]
+[teasing] টাটা, বাজারে দেখা হবে!
+[long pause]
+[teasing] আস্তে চালাও ভাই, তাড়া আমার!
+[long pause]
+[proud] সাইড দাও, রাজা আসছে!
+[long pause]
+[teasing] চা খেয়ে আসো, আমি ততক্ষণে পৌঁছে যাই!
+[long pause]
+[teasing] আমার ধুলা খাও ভাই!
+[long pause]
+[teasing] আয়নায় আমাকে আর খুঁজো না!
+[long pause]
+[teasing] তোমার বাইকে কি তেল নাই?
+[long pause]
+[teasing] গরুর গাড়িও এর চেয়ে জোরে চলে!
+[long pause]
+[teasing] বাড়িতে গিয়ে বলো, কে ওভারটেক করেছে!
+[long pause]
+[cheerful] আসি ভাই, দোয়া রাইখো!
+[long pause]
+[teasing] পেছন থেকে আমার নাম্বার প্লেট দেখো!
+[long pause]
+[shouting] সরো সবাই, রকেট আসতেছে!
+[long pause]
+[excited] ধরো দেখি আমারে!
+[long pause]
+[excited] এইবার দেখো আসল খেলা!
+[long pause]
+[shouting] পঙ্খিরাজ ছাড়লাম ভাই!
+[long pause]
+[annoyed] আরে ভাই, রাস্তা কি আমার একার!
+[long pause]
+[groaning] উফ! কোমরটা গেল রে!
+[long pause]
+[relieved] হেলমেট না থাকলে আজ খবর ছিল!
+[long pause]
+[worried] আম্মু শুনলে আজ ভাত বন্ধ!
+[long pause]
+[joking] মাটিটা একটু মেপে দেখলাম!
+[long pause]
+[confused] ভাই, ব্রেকটা কোথায় ছিল?
+[long pause]
+[whispers] কেউ দেখে নাই তো?
+[long pause]
+[joking] বাইকটা একটু ঘুমাতে চাইছিল!
+[long pause]
+[shouting] লাল বাতি, থামো!
+[long pause]
+[urgent] তেল কম! পাম্পে থামো।
+[long pause]
+[shouting] সামনে পুলিশ চেকপোস্ট, থামো!
+[long pause]
+[calm] সামনে টোল প্লাজা।
+[long pause]
+[urgent] মানুষ আগে, বাইক পরে! গতি কমাও, ফুটপাত থেকে নেমে রাস্তায় চালাও।
+[long pause]
+[urgent] থামো! সামনে মানুষ। হর্ন দাও, ব্রেক ধরো, আগে পার হতে দাও।
+[long pause]
+[urgent] ফুটপাত মানুষের হাঁটার জায়গা। বাইক নিয়ে রাস্তায় নামো!
+[long pause]
+[sarcastic] গর্ত না, এইটা পুকুর! মাছ ছাড়লেই হয়!
+[long pause]
+[groaning] কোমরটা খুইলা পড়লো রে ভাই!
+[long pause]
+[sarcastic] ঠিকাদার সাহেব, দোয়া রইলো আপনার জন্য!
+[long pause]
+[teasing] তেল শেষ! এখন ঠেলো, ব্যায়ামটাও হইয়া যাবে।
+[long pause]
+[stern] লাল বাতি অমান্য! জরিমানা পাঁচ হাজার টাকা।
+[long pause]
+[stern] উল্টো পাশে চালানো! জরিমানা দুই হাজার টাকা।
+[long pause]
+[stern] গোলচত্বরে উল্টো পথে! জরিমানা দুই হাজার টাকা।
+[long pause]
+[stern] গাড়িতে ধাক্কা! জরিমানা তিন হাজার টাকা।
+[long pause]
+[stern] রাস্তা ছেড়ে নামা! জরিমানা এক হাজার টাকা।
+[long pause]
+[stern] নীরব এলাকায় হর্ন! জরিমানা পাঁচশো টাকা।
+[long pause]
+[stern] মানুষকে ধাক্কা! জরিমানা পাঁচ হাজার টাকা।
+[long pause]
+[stern] ফুটপাতে বাইক চালানো! জরিমানা দুই হাজার টাকা।
+[long pause]
+[stern] চেকপোস্ট না মানা! জরিমানা পাঁচ হাজার টাকা।
+[long pause]
+[stern] টোল না দিয়ে পার হওয়া! জরিমানা দুই হাজার টাকা।
+[long pause]
+[stern] লাইসেন্স নাই! জরিমানা পাঁচ হাজার টাকা।
+[long pause]
+[stern] ট্যাক্স টোকেন নাই! জরিমানা আড়াই হাজার টাকা।
+[long pause]
+[stern] ইন্স্যুরেন্স নাই! জরিমানা আড়াই হাজার টাকা।
+[long pause]
+[sarcastic] ওই হিরো! নায়ক হইছো? সিনেমা করতে চাইলে এফডিসি যাও, রাস্তায় না!
+[long pause]
+[angry] ওই মামা, বাইক চালাও না প্লেন চালাও? চোখ কি পকেটে রাখছো?
+[long pause]
+[angry] আমার রিকশার বেল শুনো না? কানে কি সরিষার তেল দিছো?
+[long pause]
+[sarcastic] তিন চাকা দেইখাও ধাক্কা দাও! চার চাকা পাইলে তো চুমা দিতা!
+[long pause]
+[angry] বাপের টাকায় বাইক কিনছো, এখন আমার আলুর দাম দিবা কে? তোমার বাপ?
+[long pause]
+[angry] ভ্যানটা আমার সংসার, আর তুমি আইছো খেলতে! আলু তুলো, এক্ষণ তুলো!
+[long pause]
+[angry] লাইসেন্স কি মেলা থেইকা কিনছো? আমার ভ্যানের চাকা কে সোজা করবো?
+[long pause]
+[sarcastic] গরুরও বুদ্ধি তোমার চেয়ে বেশি! ও তো দেইখা হাঁটে!
+[long pause]
+[angry] ওই মিয়া, এইটা গরু! স্পিড ব্রেকার না!
+[long pause]
+[sarcastic] আমার গরু দুধ দেয়, তুমি কী দাও? খালি ধোঁয়া!
+[long pause]
+[angry] গরুর কিছু হইলে তোমার বাইক কোরবানি দিমু!
+[long pause]
+[sarcastic] ছাগলও রাস্তা পার হইতে জানে, তুমি চালাইতে জানো না!
+[long pause]
+[sarcastic] আমার ছাগলের দাম তোমার বাইকের চাইতে বেশি, বুঝছো?
+[long pause]
+[sarcastic] ওই হিরো, ছাগলের সাথে রেস লাগাইছো নাকি?
+[long pause]
+[laughing] কুত্তাটাও ভয় পাইছে তোমার চালানো দেইখা!
+[long pause]
+[joking] ঘেউ ঘেউ মানে বুঝো? কইতেছে, আস্তে চালা ভাই!
+[long pause]
+[shouting] ওস্তাদ, বাঁয়ে চাপেন! এই পাগলটারে আগে যাইতে দেন, নাইলে আজকে দুইজনই কবরে!
+[long pause]
+[angry] ওই মিয়া! বাসের নিচে ঢুকতে টিকিট লাগে না, এই জন্য আইছো?
+[long pause]
+[shouting] ওস্তাদ, থামেন! একজন যাত্রী জানালা দিয়া উঠতে চায়!
+[long pause]
+[angry] ওই ছোট ভাই, পেছনে লেখা আছে একশো হাত দূরে থাকতে। পড়তে জানো না?
+[long pause]
+[angry] দশ চাকার সাথে পাঙ্গা নিতে আইছো? বাসায় কইয়া আইছো?
+[long pause]
+[angry] ওই ভাই, রাস্তা কি তোমার নানার বাড়ির উঠান?
+[long pause]
+[sarcastic] চোখ দুইটা হেলমেটে রাইখা আসছো নাকি? এই দিকে তাকাও!
+[long pause]
+[sarcastic] ড্রাইভিং কি ইউটিউব দেইখা শিখছো?
+[long pause]
+[calm] আসসালামু আলাইকুম। বাইকটা সাইডে রাখেন। কাগজপত্র দেখি।
+[long pause]
+[sarcastic] এই যে হিরো ভাই, একটু থামেন। কাগজ দেখান, উড়াল পরে দিয়েন।
+[long pause]
+[friendly] সালাম ভাই। এত তাড়া কিসের? আগে কাগজ, তারপর রেস।
+[long pause]
+[friendly] সব ঠিক আছে। যান, আস্তে চালাইয়েন। বাসায় মা অপেক্ষা করতেছে।
+[long pause]
+[impressed] বাহ, কাগজপত্র একদম পরিষ্কার! এমন লোক দিনে একটা পাই।
+[long pause]
+[friendly] কাগজ ঠিক, হেলমেটও ঠিক। এখন শুধু মাথাটা ঠিক রাইখা চালান!
+[long pause]
+[sarcastic] লাইসেন্স দেন। কী? বাসায় রাইখা আসছেন? ঠিক আছে, আমিও মামলাটা থানায় রাইখা আসমু, আপনি গিয়া আনবেন!
+[long pause]
+[sarcastic] লাইসেন্সের ছবি মোবাইলে? ভালো, মামলার ছবিও মোবাইলে পাঠাইয়া দিলাম।
+[long pause]
+[sarcastic] লাইসেন্স করতে দিছেন? আমিও মামলা লিখতে দিছি, দুইটা একসাথেই পাবেন!
+[long pause]
+[stern] ট্যাক্স টোকেন কাল করবেন? ঠিক আছে, জরিমানাটা আজকেই দিয়া যান!
+[long pause]
+[angry] টোকেনের মেয়াদ শেষ? আমার ধৈর্যেরও মেয়াদ শেষ! মামলা নেন।
+[long pause]
+[sarcastic] ট্যাক্স টোকেন ভুইলা গেছেন? চিন্তা নাই, মামলার কাগজ আপনারে মনে করাইয়া দিবে!
+[long pause]
+[sarcastic] ইন্স্যুরেন্স নাই? কইছেন আল্লাহ ভরসা। মামলাটাও আল্লাহর নামে নিয়া যান!
+[long pause]
+[sarcastic] ইন্স্যুরেন্স পরে করবেন? তাইলে মামলাটা আগে কইরা দেই!
+[long pause]
+[sarcastic] ইন্স্যুরেন্সের কাগজ বৃষ্টিতে ভিজছে? মামলার কাগজটা পলিথিনে দিলাম!
+[long pause]
+[shouting] ওই! দাঁড়া! নম্বর প্লেট লেইখা রাখছি, মামলা বাসায় যাইবো!
+[long pause]
+[sarcastic] পালাইলেন? বাইক পালায়, মামলা পালায় না!
+[long pause]
+[cheerful] শুভেচ্ছা! রেডিও বনপাড়া, আটানব্বই পয়েন্ট নয়। আমি আছি আপনাদের পথের সঙ্গী।
+[long pause]
+[calm] ট্রাফিক খবর। সামনের এলাকায় গাড়ির চাপ একটু বেশি। ধৈর্য রাখেন, হর্ন কম দেন।
+[long pause]
+[cheerful] শ্রোতাবন্ধু, সামনের বাজার পার হওয়ার সময় গতি কমান। রাস্তায় গরু ঘুরতেছে, সে কিন্তু সিগন্যাল মানে না!
+[long pause]
+[cheerful] একজন শ্রোতা জানতে চাইছেন, কয়টা বাজে। ভাই, রেস শেষ করেন, তারপর ঘড়ি দেখেন!
+[long pause]
+[friendly] মনে রাখবেন, হেলমেট মাথায় পরার জিনিস, হাতে ঝোলানোর না।
+[long pause]
+[excited] খবর পাওয়া গেছে, লাল জার্সি পরা এক রাইডার সামনের দিকে উড়তেছেন। তারে সাইড দেন!
+[long pause]
+[excited] অভিনন্দন! তুমি প্রথম হয়েছো!
+[long pause]
+[clear] নম্বর বাইক ওভারটেক।
+[long pause]
+[clear] তুমি।
+[long pause]
+[clear] নম্বর হয়েছো।
+[long pause]
+[clear] দুই।
+[long pause]
+[clear] তিন।
+[long pause]
+[clear] চার।
+[long pause]
+[clear] পাঁচ।
+[long pause]
+[clear] ছয়।
+[long pause]
+[clear] সাত।
+[long pause]
+[clear] আট।
+[long pause]
+[clear] নয়।
+[long pause]
+[clear] দশ।
+[long pause]
+[clear] এগারো।
+[long pause]
+[clear] বারো।
+[long pause]
+[clear] তেরো।
+[long pause]
+[clear] চৌদ্দ।
+[long pause]
+[clear] পনেরো।
+[long pause]
+[clear] ষোলো।
+[long pause]
+[clear] সতেরো।
+[long pause]
+[clear] আঠারো।
+[long pause]
+[clear] উনিশ।
+[long pause]
+[clear] বিশ।
+[long pause]
+[clear] একুশ।
+[long pause]
+[clear] বাইশ।
+[long pause]
+[clear] তেইশ।
+[long pause]
+[clear] চব্বিশ।
+[long pause]
+[clear] পঁচিশ।
+[long pause]
+[clear] ছাব্বিশ।
+[long pause]
+[clear] সাতাশ।
+[long pause]
+[clear] আটাশ।
+[long pause]
+[clear] ঊনত্রিশ।
+[long pause]
+[clear] ত্রিশ।
+[long pause]
+[friendly] ফোন যেদিকে কাত করবে, বাইক সেদিকে যাবে। সোজা ধরলে বাইক সোজা চলবে।
+[long pause]
+[friendly] ডানের প্যাডেল চাপলে গতি বাড়ে, বামেরটা চাপলে ব্রেক। পেছনে যেতে আর চাপো।
+[long pause]
+[friendly] নীল বুস্ট যখন খুশি চাপো। কমলা বুস্ট ভরে অন্যের পেছনে থাকলে আর গা ঘেঁষে পাশ কাটালে। আর ঠিক "চলো!" শুনে স্পিড চাপলে শুরুতেই বুস্ট।
+[long pause]
+[friendly] চালাতে চালাতে ফাঁকা জায়গায় আঙুল টানলে চারদিকে ঘুরে দেখা যায়। আঙুল ছাড়লে আগের জায়গায় ফিরে আসে।
+[long pause]
+[friendly] লাল বাতি, পুলিশ চেকপোস্ট আর টোলে থামো। তেল কমলে পাম্পের পাশে দাঁড়াও। মামলার টাকা সাথে সাথে কাটা যায়।
+[long pause]
+[clear] সামনে বনপাড়া বাজার।
+[long pause]
+[clear] সামনে বনপাড়া বাইপাস।
+[long pause]
+[clear] সামনে কারবালা।
+[long pause]
+[clear] সামনে আহমেদপুর বাজার।
+[long pause]
+[clear] সামনে হয়বতপুর বাজার।
+[long pause]
+[clear] সামনে দত্তপাড়া বাজার।
+[long pause]
+[clear] সামনে নাটোর বাস টার্মিনাল।
+[long pause]
+[clear] সামনে বড় হরিশপুর বাইপাস।
+[long pause]
+[clear] সামনে মাদ্রাসা মোড়।
+[long pause]
+[clear] সামনে গুনাইহাটি বাজার।
+[long pause]
+[clear] সামনে কদিমচিলান।
+[long pause]
+[clear] সামনে ধানাইদহ বাজার।
+[long pause]
+[clear] সামনে গড়মাটি বাজার।
+[long pause]
+[clear] সামনে রাজাপুর বাজার।
+[long pause]
+[clear] সামনে মুলাডুলি বাজার।
+[long pause]
+[clear] সামনে দাশুড়িয়া মোড়।
+[long pause]
+[clear] সামনে কালিকাপুর।
+[long pause]
+[clear] সামনে আটমাইল।
+[long pause]
+[clear] সামনে টেবুনিয়া বাজার।
+[long pause]
+[clear] সামনে গাছপাড়া বাজার।
+[long pause]
+[clear] সামনে কলেজ গেট।
+[long pause]
+[clear] সামনে পাবনা শহর।
+[long pause]
+[clear] সামনে নতুনহাট গোলচত্বর।
+[long pause]
+[clear] সামনে রূপপুর মোড়।
+[long pause]
+[clear] সামনে বারোমাইল।
+[long pause]
+[clear] সামনে বাহালবাড়িয়া বাজার।
+[long pause]
+[clear] সামনে রানাখড়িয়া বাজার।
+[long pause]
+[clear] সামনে ত্রিমোহনী।
+[long pause]
+[clear] সামনে মঙ্গলবাড়িয়া বাজার।
+[long pause]
+[clear] সামনে মজমপুর গেট।
+[long pause]
+[clear] সামনে নাটোর শহর।
+[long pause]
+[clear] সামনে বনবেলঘরিয়া বাইপাস।
+[long pause]
+[clear] সামনে একডালা বাজার।
+[long pause]
+[clear] সামনে চাঁদপুর বাজার।
+[long pause]
+[clear] সামনে ঝলমলিয়া বাজার।
+[long pause]
+[clear] সামনে পুঠিয়া।
+[long pause]
+[clear] সামনে বিড়ালদহ।
+[long pause]
+[clear] সামনে বানেশ্বর বাজার।
+[long pause]
+[clear] সামনে বেলপুকুরিয়া বাইপাস।
+[long pause]
+[clear] সামনে ভদ্রা মোড়।
+[long pause]
+[clear] সামনে রাজশাহী বাস টার্মিনাল।
+[long pause]
+[clear] সামনে কামারুজ্জামান চত্বর।
+[long pause]
+[clear] সামনে দিঘাপতিয়া।
+[long pause]
+[clear] সামনে শেরকোল বন্দর।
+[long pause]
+[clear] সামনে সিংড়া বাসস্ট্যান্ড।
+[long pause]
+[clear] সামনে চৌগ্রাম।
+[long pause]
+[clear] সামনে জামতলি বাজার।
+[long pause]
+[clear] সামনে রনবাঘা বাজার।
+[long pause]
+[clear] সামনে নন্দীগ্রাম।
+[long pause]
+[clear] সামনে জামাদার পুকুর।
+[long pause]
+[clear] সামনে বীরগ্রাম।
+[long pause]
+[clear] সামনে রানীরহাট।
+[long pause]
+[clear] সামনে শাকপালা।
+[long pause]
+[clear] সামনে ফুলতলা বাজার।
+[long pause]
+[clear] সামনে সাতমাথা।
+[long pause]
+[clear] সামনে বড়াইগ্রাম থানার মোড়।
+[long pause]
+[clear] সামনে নয়াবাজার বিশ্বরোড।
+[long pause]
+[clear] সামনে কাছিকাটা।
+[long pause]
+[clear] সামনে মহিষলুটি।
+[long pause]
+[clear] সামনে দবিরগঞ্জ বাজার।
+[long pause]
+[clear] সামনে হাটিকুমরুল ইন্টারচেঞ্জ।
+[long pause]
+[clear] সামনে কড্ডার মোড়।
+[long pause]
+[clear] সামনে সয়দাবাদ।
+[long pause]
+[clear] সামনে এলেঙ্গা।
+[long pause]
+[clear] সামনে টাঙ্গাইল বাইপাস।
+[long pause]
+[clear] সামনে পাকুল্লা।
+[long pause]
+[clear] সামনে মির্জাপুর বাইপাস।
+[long pause]
+[clear] সামনে কালিয়াকৈর।
+[long pause]
+[clear] সামনে চন্দ্রা মোড়।
+[long pause]
+[clear] সামনে জিরানী বাজার।
+[long pause]
+[clear] সামনে বাইপাইল।
+[long pause]
+[clear] সামনে নবীনগর।
+[long pause]
+[clear] সামনে সাভার বাজার।
+[long pause]
+[clear] সামনে হেমায়েতপুর।
+[long pause]
+[clear] সামনে আমিনবাজার।
+[long pause]
+[clear] সামনে গাবতলী বাস টার্মিনাল।
